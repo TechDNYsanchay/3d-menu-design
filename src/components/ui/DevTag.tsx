@@ -3,51 +3,35 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { useExperience } from "@/lib/store";
 import { SHARED, chapterFor } from "@/data/chapters";
 
-/** Honesty + diagnostics tag: what is real, what is a placeholder, which rotation tier is live, and whether the script is running. Phase 3 only. */
+/** Honesty tag: what on this screen is final photography, what is a labelled stand-in, and whether the script is running. Development only. */
 export default function DevTag() {
   const [open, setOpen] = useState(false);
   const [errors, setErrors] = useState<string[]>([]);
-  const [scrollY, setScrollY] = useState(0);
   const chapter = useExperience((s) => s.chapter);
   const room = useExperience((s) => s.room);
-  const introDone = useExperience((s) => s.introDone);
-  const exploded = useExperience((s) => s.exploded);
-  const webgl = useExperience((s) => s.webgl);
   const reduced = useExperience((s) => s.reducedMotion);
-  const quality = useExperience((s) => s.quality);
   useEffect(() => {
     const push = (m: string) => setErrors((e) => (e.length > 5 ? e : [...e, m]));
     const onErr = (e: ErrorEvent) => push(e.message || "script error");
     const onRej = (e: PromiseRejectionEvent) => push(`promise: ${String(e.reason?.message ?? e.reason).slice(0, 160)}`);
-    const onStage = (e: Event) => push((e as CustomEvent<string>).detail);
-    const onScroll = () => setScrollY(Math.round(window.scrollY));
     window.addEventListener("error", onErr);
     window.addEventListener("unhandledrejection", onRej);
-    window.addEventListener("sobo:error", onStage);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("error", onErr);
-      window.removeEventListener("unhandledrejection", onRej);
-      window.removeEventListener("sobo:error", onStage);
-      window.removeEventListener("scroll", onScroll);
-    };
+    return () => { window.removeEventListener("error", onErr); window.removeEventListener("unhandledrejection", onRej); };
   }, []);
   const mounted = useSyncExternalStore(() => () => {}, () => true, () => false);
   const cfg = chapterFor(chapter);
-  const tier = !webgl || reduced ? "static poster" : exploded ? "360° layer stack (top-down sprites)" : cfg.hero45 ? "2.5D tilt (45° photograph)" : "flat prototype crop";
-  const status = !mounted ? "script not running" : errors.length ? `${errors.length} error${errors.length > 1 ? "s" : ""}` : `${quality} · ok`;
+  const status = !mounted ? "script not running" : errors.length ? `${errors.length} error${errors.length > 1 ? "s" : ""}` : "ok";
   return (
-    <div className="fixed left-1/2 top-3 z-50 -translate-x-1/2 text-[10px] sm:left-2 sm:top-auto sm:bottom-2 sm:translate-x-0">
-      <button onClick={() => setOpen((o) => !o)} className={`rounded-md border-2 border-ink px-2 py-1 font-mono ${errors.length ? "bg-tomato text-paper" : "bg-paper text-ink"}`}>
-        prototype · phase 3 · {status} {open ? "▾" : "▸"}
+    <div className="fixed bottom-2 left-2 z-50 text-[10px]">
+      <button onClick={() => setOpen((o) => !o)} className={`rounded-md px-2 py-1 font-mono ${errors.length ? "bg-tomato text-cream" : "bg-ink/80 text-cream"}`}>
+        prototype · eight sets · {status} {open ? "▾" : "▸"}
       </button>
       {open && (
-        <div className="mt-1 max-w-[320px] rounded-md border-2 border-ink bg-paper p-3 font-mono leading-relaxed text-ink">
-          <div>rotation tier: <b>{tier}</b></div>
-          <div className="mt-1">placeholders here: {[...cfg.placeholders, ...SHARED.placeholders].join("; ")}</div>
-          <div className="mt-1 opacity-60">webgl {String(webgl)} · reduced-motion {String(reduced)} · T = chef&apos;s table · Esc = reassemble</div>
-          <div className="mt-1 opacity-60">room {room} · chapter {chapter + 1} · intro {introDone ? "done" : "running"} · scroll {scrollY}px · {typeof navigator !== "undefined" ? navigator.userAgent.slice(0, 90) : ""}</div>
-          {errors.map((e, i) => <div key={i} className="mt-1 text-tomato">{e}</div>)}
+        <div className="mt-1 max-w-[340px] rounded-md bg-ink/90 p-3 font-mono leading-relaxed text-cream">
+          <div>chapter {chapter + 1} · {cfg.slug} · {cfg.set ? `set photographed: ${cfg.set.name}` : "set not photographed"}</div>
+          <div className="mt-1">stand-ins here: {[...cfg.placeholders, ...SHARED.placeholders].join("; ")}</div>
+          <div className="mt-1 opacity-60">room {room} · reduced-motion {String(reduced)} · ← → change chapter</div>
+          {errors.map((e, i) => <div key={i} className="mt-1 text-butter">{e}</div>)}
         </div>
       )}
     </div>

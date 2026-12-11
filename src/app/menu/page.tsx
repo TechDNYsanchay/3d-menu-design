@@ -10,7 +10,7 @@ export default function MenuPage() {
     <main className="min-h-screen bg-paper px-6 py-16 text-ink sm:px-12">
       <div className="mx-auto max-w-3xl">
         <Link href="/" className="textbtn">← Back to the experience</Link>
-        <p className="eyebrow mt-10">{COLLECTION.title} · {COLLECTION.subtitle}</p>
+        <p className="eyebrow mt-10 text-tomato">{COLLECTION.title} · {COLLECTION.subtitle}</p>
         <h1 className="display mt-3" style={{ fontSize: "var(--t-h1)" }}>{BRAND.name}</h1>
         <p className="display-soft text-tomato" style={{ fontSize: "var(--t-h2)" }}>{BRAND.tagline}</p>
         <p className="mt-4 text-ink-soft">{BRAND.strapline}</p>

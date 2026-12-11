@@ -1,39 +1,43 @@
 import menu from "./menu.json";
 
 /**
- * Data-driven stage configuration. Replacing an image never touches animation code:
- * the stage reads `layers[]`, `assets` and `atmosphere` from here and from menu.json.
- * Coordinates are in pizza units: diameter 1 (a Large), centre (0,0), x right, z toward the viewer.
+ * "Eight sets": every pizza is photographed on its own built set, and the page is those photographs.
+ * Replacing an image never touches animation code: a chapter reads its set, build stages and props from here.
+ * Everything customer-facing (names, descriptions, spice) comes from menu.json, which mirrors the workbook.
  */
 
-export type LayerKind = "disc" | "pieces" | "drizzle";
-export interface Piece { x: number; z: number; rot: number; size: number; sprite: number }
-export interface LayerConfig {
-  id: string; // ingredient id from menu.json
-  kind: LayerKind;
-  /** height in the fully exploded state */
-  height: number;
-  /** disc: single texture; pieces: derived sprite folder; drizzle: procedural */
-  texture?: string;
-  spriteSet?: string;
-  diameter?: number; // disc diameter relative to pizza
-  pieces?: Piece[];
-  drizzle?: { color: string; flecks?: string };
-  /** assembly choreography (seconds, relative) */
-  enter: { from: "below" | "above" | "side" | "spin"; delay: number; duration: number };
-  blurb: string; // one-line culinary description, pending client sign-off
-  placeholder?: boolean;
+export interface BuildStage {
+  src: string; // landscape frame
+  square: string; // square crop of the same frame, for portrait viewports
+  caption: string; // what this stage adds, in the workbook's words
+  ingredient: string; // ingredient id from menu.json
 }
-/** Poster colour field per chapter: the field, the text colour that reads on it, and a sticker accent. */
+export interface Floater {
+  src: string;
+  w: number; // display width in px at 1440 wide
+  x: number; // % of the stage
+  y: number; // % of the stage
+  depth: number; // parallax factor, higher = closer
+  rot: number; // degrees
+}
+export interface SetConfig {
+  name: string; // the set's working title, internal, shown only in the dev tag
+  hero: string; // the finished pizza on its set, landscape
+  heroPortrait: string;
+  empty: string; // the same set before the pizza
+  emptyPortrait: string;
+  build: BuildStage[];
+  turn: string[]; // 72 photographed angles, cut from the orbit film. Empty until the film arrives.
+  macro?: string;
+  floaters: Floater[];
+}
+/** The colour of each set: the field behind chapters that have no photography yet, and the accent inside those that do. */
 export interface Atmosphere { bg: string; fg: string; accent: string; label: string }
 export interface ChapterConfig {
   slug: string;
-  hero45?: string;
-  topDown?: string;
-  macro?: string;
-  prototypeHero?: string; // keyed prototype, flat on the table, labelled
   atmosphere: Atmosphere;
-  layers: LayerConfig[];
+  set?: SetConfig;
+  prototypeHero?: string; // keyed concept crop, labelled, until the set is photographed
   placeholders: string[];
 }
 
@@ -44,75 +48,66 @@ export const COLLECTION = menu.collection;
 
 const A = "/assets";
 const P = "/assets/_prototype";
+const D = "/assets/_derived/ingredients";
 
-// Ring of fior di latte pools, matching the pattern on MC-02.
-const cheese: Piece[] = [
-  { x: 0.0, z: -0.23, rot: 0.3, size: 0.2, sprite: 0 },
-  { x: 0.21, z: -0.13, rot: 1.2, size: 0.18, sprite: 1 },
-  { x: 0.23, z: 0.1, rot: 2.4, size: 0.19, sprite: 2 },
-  { x: 0.06, z: 0.25, rot: 0.8, size: 0.2, sprite: 3 },
-  { x: -0.2, z: 0.17, rot: 1.9, size: 0.18, sprite: 4 },
-  { x: -0.23, z: -0.08, rot: 2.9, size: 0.19, sprite: 5 },
-  { x: -0.02, z: 0.01, rot: 0.1, size: 0.21, sprite: 6 },
-  { x: 0.12, z: -0.3, rot: 1.5, size: 0.14, sprite: 7 },
-];
-const basil: Piece[] = [
-  { x: -0.06, z: -0.17, rot: 0.4, size: 0.17, sprite: 0 },
-  { x: 0.17, z: -0.21, rot: 2.1, size: 0.14, sprite: 1 },
-  { x: 0.13, z: 0.03, rot: 1.1, size: 0.16, sprite: 2 },
-  { x: -0.19, z: 0.0, rot: 2.8, size: 0.15, sprite: 3 },
-  { x: 0.21, z: 0.2, rot: 0.7, size: 0.13, sprite: 4 },
-  { x: -0.11, z: 0.21, rot: 1.6, size: 0.16, sprite: 5 },
-  { x: 0.02, z: 0.3, rot: 2.3, size: 0.12, sprite: 6 },
-  { x: -0.27, z: -0.2, rot: 0.2, size: 0.13, sprite: 7 },
-];
-
-const ATMOS: Record<string, Atmosphere> = {
-  "il-giardino": { bg: "#2e8b4f", fg: "#fff4e1", accent: "#f6c945", label: "Basil green" },
-  "quattro-formaggi": { bg: "#f6c945", fg: "#1b1612", accent: "#e8432e", label: "Butter yellow" },
-  "zucca-e-timo": { bg: "#f08a2a", fg: "#1b1612", accent: "#2e8b4f", label: "Pumpkin" },
-  "diavola-piccante": { bg: "#d62431", fg: "#fff4e1", accent: "#f6c945", label: "Chilli red" },
-  "funghi-al-tartufo": { bg: "#b9732f", fg: "#fff4e1", accent: "#f6c945", label: "Porcini brown" },
-  "burrata-e-pesto": { bg: "#7cc242", fg: "#1b1612", accent: "#e8432e", label: "Pesto green" },
-  "patate-e-rosmarino": { bg: "#ebb630", fg: "#1b1612", accent: "#2e8b4f", label: "Potato gold" },
+/** The eight sets, from docs/ASSET_BRIEF_V2.md. `fg` is the text colour that reads on the field. */
+export const SETS: Record<string, Atmosphere & { set: string }> = {
+  "margherita-classica": { set: "Noon in Naples", bg: "#e63a2b", fg: "#fbf3ea", accent: "#e63a2b", label: "Tomato red" },
+  "il-giardino": { set: "Market garden", bg: "#2f8f4e", fg: "#fbf3ea", accent: "#2f8f4e", label: "Garden green" },
+  "quattro-formaggi": { set: "The cheese room", bg: "#e3a72f", fg: "#16120f", accent: "#b97a12", label: "Honey gold" },
+  "zucca-e-timo": { set: "Harvest table", bg: "#ec7a24", fg: "#16120f", accent: "#ec7a24", label: "Pumpkin orange" },
+  "diavola-piccante": { set: "The fire", bg: "#1a0f0e", fg: "#fbf3ea", accent: "#e63a2b", label: "Chilli red on black" },
+  "funghi-al-tartufo": { set: "Forest floor", bg: "#2b3a26", fg: "#fbf3ea", accent: "#c9b36a", label: "Deep forest" },
+  "burrata-e-pesto": { set: "The showpiece", bg: "#f3d9d2", fg: "#16120f", accent: "#2f8f4e", label: "Blush and pesto green" },
+  "patate-e-rosmarino": { set: "Roman evening", bg: "#c3562e", fg: "#fbf3ea", accent: "#f1c27d", label: "Terracotta" },
 };
+
+const MC = `${A}/pizzas/margherita-classica`;
 
 export const CHAPTERS: ChapterConfig[] = [
   {
     slug: "margherita-classica",
-    hero45: `${A}/pizzas/margherita-classica/hero-45.png`,
-    topDown: `${A}/pizzas/margherita-classica/top-down.png`,
-    macro: `${A}/pizzas/margherita-classica/macro.webp`,
-    atmosphere: { bg: "#e8432e", fg: "#fff4e1", accent: "#2e8b4f", label: "Tomato red" },
-    placeholders: ["fior di latte sprites (low-res crop)", "Thin & Crisp base (pending asset)"],
-    layers: [
-      { id: "base-sourdough", kind: "disc", height: 0, texture: `${A}/ingredients/base-sourdough.png`, diameter: 1.0, enter: { from: "spin", delay: 0, duration: 1.4 }, blurb: "Our one house dough, naturally leavened, stretched by hand and baked until the rim blisters." },
-      { id: "sauce-san-marzano", kind: "disc", height: 0.13, texture: `${A}/ingredients/sauce-san-marzano.png`, diameter: 0.74, enter: { from: "spin", delay: 1.0, duration: 1.2 }, blurb: "Sweet, low-acid plum tomatoes from the Sarno valley, crushed by hand and spread in a spiral." },
-      { id: "fior-di-latte", kind: "pieces", height: 0.28, spriteSet: `${A}/_derived/ingredients/fior-di-latte`, pieces: cheese, enter: { from: "above", delay: 1.9, duration: 1.1 }, blurb: "Fresh cow's-milk mozzarella, torn by hand so it melts into soft white pools rather than a blanket.", placeholder: true },
-      { id: "basil", kind: "pieces", height: 0.44, spriteSet: `${A}/_derived/ingredients/basil`, pieces: basil, enter: { from: "above", delay: 2.7, duration: 1.3 }, blurb: "Torn, never cut, and added after the bake so it stays fragrant." },
-      { id: "extra-virgin-olive-oil", kind: "drizzle", height: 0.58, drizzle: { color: "#d9b24a" }, enter: { from: "above", delay: 3.6, duration: 0.9 }, blurb: "A thin, glossy finishing thread of cold-pressed olive oil." },
-      { id: "olio-al-rosmarino", kind: "drizzle", height: 0.68, drizzle: { color: "#cdb15a", flecks: "#4d5a2e" }, enter: { from: "above", delay: 4.1, duration: 0.9 }, blurb: "Olio al Rosmarino: rosemary warmed slowly in olive oil, piney and fragrant." },
-    ],
+    atmosphere: SETS["margherita-classica"],
+    placeholders: ["basil and fior di latte floaters are crops of the top-down photo, the prop cut-outs replace them", "turntable waits for the orbit film", "macro is the batch-1 walnut-table close-up until the set macro arrives"],
+    set: {
+      name: SETS["margherita-classica"].set,
+      hero: `${MC}/set-hero.webp`,
+      heroPortrait: `${MC}/set-hero-portrait.webp`,
+      empty: `${MC}/set-empty.webp`,
+      emptyPortrait: `${MC}/set-empty-portrait.webp`,
+      macro: `${MC}/macro.webp`,
+      turn: [],
+      build: [
+        { src: `${MC}/build-01.webp`, square: `${MC}/build-01-sq.webp`, caption: "House sourdough", ingredient: "base-sourdough" },
+        { src: `${MC}/build-02.webp`, square: `${MC}/build-02-sq.webp`, caption: "San Marzano tomato", ingredient: "sauce-san-marzano" },
+        { src: `${MC}/build-03.webp`, square: `${MC}/build-03-sq.webp`, caption: "Fior di latte", ingredient: "fior-di-latte" },
+        { src: `${MC}/build-04.webp`, square: `${MC}/build-04-sq.webp`, caption: "The bake", ingredient: "base-sourdough" },
+        { src: `${MC}/build-05.webp`, square: `${MC}/build-05-sq.webp`, caption: "Hand-torn basil", ingredient: "basil" },
+        { src: `${MC}/build-06.webp`, square: `${MC}/build-06-sq.webp`, caption: "Olive oil and rosemary oil", ingredient: "extra-virgin-olive-oil" },
+      ],
+      floaters: [
+        { src: `${D}/basil/01.png`, w: 150, x: 30, y: 10, depth: 1.6, rot: -18 },
+        { src: `${D}/basil/03.png`, w: 110, x: 86, y: 70, depth: 2.2, rot: 24 },
+        { src: `${D}/basil/06.png`, w: 90, x: 8, y: 78, depth: 1.2, rot: 40 },
+        { src: `${D}/fior-di-latte/02.png`, w: 64, x: 62, y: 84, depth: 1.9, rot: 8 },
+      ],
+    },
   },
   ...(["il-giardino", "quattro-formaggi", "zucca-e-timo", "diavola-piccante", "funghi-al-tartufo", "burrata-e-pesto", "patate-e-rosmarino"] as const).map(
     (slug): ChapterConfig => ({
       slug,
       prototypeHero: `${P}/pizzas/${slug}/hero-keyed.png`,
-      atmosphere: ATMOS[slug],
-      layers: [],
-      placeholders: ["prototype hero (concept crop, not approved)", "no ingredient layers yet (batch 3–4)"],
+      atmosphere: SETS[slug],
+      placeholders: [`set "${SETS[slug].set}" not photographed yet, keyed concept crop on the set colour`],
     })
   ),
 ];
 
-
 export const SHARED = {
-  interior: `${P}/batch1-lowres/environments__pizzeria-interior-dusk.webp`,
-  table: `${P}/batch1-lowres/environments__walnut-table-top.webp`,
-  parchment: `${P}/batch1-lowres/textures__parchment.webp`,
   board: `${P}/board`,
   logo: `${P}/brand/logo-raster.png`,
-  placeholders: ["pizzeria interior (low-res crop)", "walnut table (low-res crop)", "parchment (low-res crop)", "logo (raster, SVG pending)"],
+  placeholders: ["crust cross-sections and the half are concept-board crops", "logo is a raster, SVG pending"],
 };
 
 export const chapterFor = (i: number) => CHAPTERS[Math.max(0, Math.min(CHAPTERS.length - 1, i))];
+export const pizzaFor = (slug: string) => PIZZAS.find((p) => p.slug === slug)!;

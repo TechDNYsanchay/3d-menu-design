@@ -1,21 +1,24 @@
 # DESIGN SYSTEM — SoBo Patty, The Art of Pizza
 
-> **Revision (Phase 3, Mercato poster direction, current).** The site now follows the direction below. Where a later section conflicts with it, this block wins; the sections are kept as the record of the two earlier directions (walnut-table prototype, then the dark cinematic restyle) until the next doc pass.
+> **Revision (Phase 4, "Eight sets", current).** The site now follows the direction below. Where a later section conflicts with it, this block wins; the sections are kept as the record of the three earlier directions (walnut-table prototype, dark cinematic, Mercato poster) until the next doc pass. The asset list for this direction is `docs/ASSET_BRIEF_V2.md`.
 >
 > **Direction**
-> - **Product.** An interactive menu that lets a guest look at each of SoBo Patty's eight pure-veg sourdough pizzas, take it apart layer by layer, and choose a crust and size.
-> - **Character.** Sunny, hand-stamped, generous.
-> - **World.** An Italian street market at noon: printed posters, paper price tags, rubber stamps, round produce stickers, the scalloped edge of a pizza box.
-> - **Moments.** The pizza itself (hero photograph with a hard print-offset shadow) and the exploded ingredient stack. Everything else is flat paper and ink.
-> - **Signature.** A rubber-stamp ring around every chapter number.
+> - **Product.** An interactive menu that lets a guest look at each of SoBo Patty's eight pure-veg sourdough pizzas on its own photographed set, watch it being built layer by layer, and choose a crust and size.
+> - **Character.** Sunlit, exact, unhurried.
+> - **World.** Eight built sets, one per pizza (Noon in Naples, Market garden, The cheese room, Harvest table, The fire, Forest floor, The showpiece, Roman evening). The page is the photography; the interface almost disappears.
+> - **Moments.** The set photograph filling the screen edge to edge, and the build: scrolling dissolves from the finished pizza to raw dough and back up through sauce, fior di latte, the bake, basil and the oils. Later, the drag turntable (72 photographed angles cut from the orbit film, never called a 3D model) and the slice-lift film in the finale.
+> - **Signature.** The pizza's name set huge in a heavy condensed grotesk over the empty side of its set.
 >
-> **Colour.** Paper `#fff4e1` is the base. Ink `#1b1612` carries text, borders and hard offset shadows (`8px 8px 0`). Each chapter paints the whole field one saturated colour from its atmosphere in `src/data/chapters.ts`: basil `#2e8b4f`, butter `#f6c945`, pumpkin `#f08a2a`, chilli `#d62431`, porcini `#b9732f`, pesto `#7cc242`, potato `#ebb630`, tomato `#e8432e`. Text on a field is cream or ink, chosen per chapter (`fg`). No gradients, no glass, no grain.
+> **Structure.** One `Chapter` per pizza (`src/components/ui/Chapter.tsx`): a 100svh sticky stage inside a tall section (760svh for chapter 1, which also carries the opening; 620svh for a photographed chapter; 220svh for one awaiting its set). Scroll progress `p` plays a timeline of frames (`frameAt`): chapter 1 runs empty set → finished pizza → build 01–06 → finished pizza. Continuous values (frame opacity, parallax, progress bar) are written straight to the DOM; React re-renders only on a phase or stage change. Chapters without photography show the keyed concept crop on the set colour with a "Set photography pending" chip.
 >
-> **Type.** Fraunces (variable, `opsz` 144, `SOFT` 100, `WONK` 1) for display at `clamp(56px, 11vw, 160px)` on the opening and `clamp(44px, 7.6vw, 118px)` in the theatre. Instrument Sans 400/500/600 for the interface. Caveat only for the ingredient notes and the layer legend.
+> **Colour.** The photographs carry the colour. Chrome is ink `#16120f` on the marble sets and the set's `fg` on colour fields. Set colours (`SETS` in `src/data/chapters.ts`) are the field for unphotographed chapters and the accent (chapter number, eyebrow) inside photographed ones: tomato `#e63a2b`, garden green `#2f8f4e`, honey gold `#e3a72f`, pumpkin `#ec7a24`, chilli-on-black `#1a0f0e`, deep forest `#2b3a26`, blush `#f3d9d2`, terracotta `#c3562e`. Paper `#f3eee6` for the crust section, basil green for the half, ink under the finale macro. No gradients except the one scrim under portrait build captions.
 >
-> **Components.** `.card` paper panel with a 2px ink border, 16px radius and hard shadow. `.stamp` / `.stamp-sm` double-ring rubber stamp rotated -8°. `.sticker` 72px round sticker rotated -9° (Pure veg, Spice). `.cta` ink button that lifts 2px with a 4px offset shadow on hover. `.seg` ink-outlined pills for crust and size. `.scalloped` pizza-box edge between sections. Prototype assets carry a `.chip` labelled "Prototype asset".
+> **Type.** Bricolage Grotesque (variable, `wdth` 78, `opsz` 96, weight 800) for names at `clamp(60px, 10.5vw, 168px)` landscape / `clamp(52px, 16.5vw, 120px)` portrait, and for the brand at `--t-brand`. `.display-soft` (weight 500, `wdth` 92) for section titles. `.num` for counters, tabular. Instrument Sans 400/500/600 for everything else. Sentence case throughout; no tracked uppercase.
 >
-> **Motion.** One easing (`--ease-out-expo`), short durations, no looping decoration. The exploded view tweens 1.8 s open / 1.4 s closed (0.7 / 0.6 under reduced motion); reduced motion keeps the 3D and only drops the reveal animation.
+> **Components.** `.cta` ink pill button (red when the pizza is on the receipt). `.btn-outline` hairline pill. `.textbtn` underline-on-hover link. `.chip` the dark honesty label on anything that is not final photography. `.frame` a stacked full-bleed photograph; `.frame.pizza-left` keeps the board in view on wide crops. `.floater` a prop cut-out with scroll (`--p`) and pointer (`--mx`, `--my`) parallax from CSS variables set on the chapter. `Turntable` drag-scrubs a frame sequence and is mounted only once `set.turn` holds the angles.
+>
+> **Motion.** Everything is scroll-driven, so there is nothing to loop and reduced motion changes only the floaters (static) and the smooth-scroll lerp. Crossfades are linear across a scroll distance; phase fades use one 300–500 ms opacity transition. Keyboard: left and right arrows move between chapters.
+
 ## 1. Colour
 
 ### Core palette (from the brief)
