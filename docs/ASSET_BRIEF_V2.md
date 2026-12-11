@@ -71,10 +71,10 @@ Photorealistic editorial food photograph, shot on a Hasselblad medium-format cam
 ### SET-01-empty · `set-empty.webp` · 3840×2160
 The set with no pizza, for the build sequence and transitions. Make it by editing the hero: remove the pizza, keep everything else identical.
 ```
-Edit this image: remove the pizza completely and reconstruct the a slab of white Carrara marble in hard Mediterranean midday sun where it was. Keep the camera, light, props and colour exactly the same. No pizza, no plate, no text.
+Edit this image: remove the pizza completely and reconstruct the slab of white Carrara marble in hard Mediterranean midday sun where it was. Keep the camera, light, props and colour exactly the same. No pizza, no plate, no text.
 ```
 
-### BUILD-01 · `build-01.webp` … `build-07.webp` · 2048×2048 each
+### BUILD-01 · `build-01.webp` … `build-06.webp` · 2048×2048 each
 Top-down, camera locked exactly overhead, every stage the SAME pizza. Make stage 01 from a prompt, then every following stage by *editing* the previous one.
 
 - `build-01.webp`
@@ -116,7 +116,7 @@ Locked overhead camera. A pizzaiolo's hands (no face) build the pizza in real ti
 ### MACRO-01 · `macro.webp` · 3840×2160
 The chapter's opening frame. One detail fills the frame.
 ```
-Photorealistic editorial food photograph, shot on a Hasselblad medium-format camera, 90 mm lens, f/5.6, ISO 100. Neapolitan-style sourdough pizza, 12-inch: puffy irregular cornicione with leopard-spotted charred blistering, airy pockets, thin supple centre, a little flour on the underside. Real, slightly imperfect, hand-made. True-to-life colour, fine film grain, no HDR, no lens flare, no text, no people unless the prompt says so. Pure vegetarian: absolutely no meat of any kind. Extreme macro, 100 mm, shallow depth of field, 30° elevation, of the finished Margherita Classica: San Marzano tomato sauce, torn fior di latte in soft white pools, hand-torn fresh basil, a glistening finish of extra virgin olive oil and rosemary oil. The most beautiful 10 cm of the pizza fills the frame: blistered crust edge in the foreground, toppings glistening behind. Light of the "Noon in Naples" set: a faint dusting of flour.
+Photorealistic editorial food photograph, shot on a Hasselblad medium-format camera, 90 mm lens, f/5.6, ISO 100. Neapolitan-style sourdough pizza, 12-inch: puffy irregular cornicione with leopard-spotted charred blistering, airy pockets, thin supple centre, a little flour on the underside. Real, slightly imperfect, hand-made. True-to-life colour, fine film grain, no HDR, no lens flare, no text, no people unless the prompt says so. Pure vegetarian: absolutely no meat of any kind. Extreme macro, 100 mm, shallow depth of field, 30° elevation, of the finished Margherita Classica: San Marzano tomato sauce, torn fior di latte in soft white pools, hand-torn fresh basil, a glistening finish of extra virgin olive oil and rosemary oil. The most beautiful 10 cm of the pizza fills the frame: blistered crust edge in the foreground, toppings glistening behind. In the light of the "Noon in Naples" set, the same light as that set\'s hero.
 ```
 
 ### PROPS-01 · `prop-01.png` … · cut-outs · 2048×2048 each
@@ -250,10 +250,10 @@ Photorealistic editorial food photograph, shot on a Hasselblad medium-format cam
 ### SET-07-empty · `set-empty.webp` · 3840×2160
 The set with no pizza, for the build sequence and transitions. Make it by editing the hero: remove the pizza, keep everything else identical.
 ```
-Edit this image: remove the pizza completely and reconstruct the a pale blush-pink seamless studio sweep where it was. Keep the camera, light, props and colour exactly the same. No pizza, no plate, no text.
+Edit this image: remove the pizza completely and reconstruct the pale blush-pink seamless studio sweep where it was. Keep the camera, light, props and colour exactly the same. No pizza, no plate, no text.
 ```
 
-### BUILD-07 · `build-01.webp` … `build-06.webp` · 2048×2048 each
+### BUILD-07 · `build-01.webp` … `build-05.webp` · 2048×2048 each
 Top-down, camera locked exactly overhead, every stage the SAME pizza. Make stage 01 from a prompt, then every following stage by *editing* the previous one.
 
 - `build-01.webp`
@@ -291,7 +291,7 @@ Locked overhead camera. A pizzaiolo's hands (no face) build the pizza in real ti
 ### MACRO-07 · `macro.webp` · 3840×2160
 The chapter's opening frame. One detail fills the frame.
 ```
-Photorealistic editorial food photograph, shot on a Hasselblad medium-format camera, 90 mm lens, f/5.6, ISO 100. Neapolitan-style sourdough pizza, 12-inch: puffy irregular cornicione with leopard-spotted charred blistering, airy pockets, thin supple centre, a little flour on the underside. Real, slightly imperfect, hand-made. True-to-life colour, fine film grain, no HDR, no lens flare, no text, no people unless the prompt says so. Pure vegetarian: absolutely no meat of any kind. Extreme macro, 100 mm, shallow depth of field, 30° elevation, of the finished Burrata e Pesto: a basil pesto base, mozzarella, halved cherry tomatoes, and one whole burrata torn open in the centre after the bake, cream spilling out. The most beautiful 10 cm of the pizza fills the frame: blistered crust edge in the foreground, toppings glistening behind. Light of the "The showpiece" set: clean and glamorous like a perfume advert.
+Photorealistic editorial food photograph, shot on a Hasselblad medium-format camera, 90 mm lens, f/5.6, ISO 100. Neapolitan-style sourdough pizza, 12-inch: puffy irregular cornicione with leopard-spotted charred blistering, airy pockets, thin supple centre, a little flour on the underside. Real, slightly imperfect, hand-made. True-to-life colour, fine film grain, no HDR, no lens flare, no text, no people unless the prompt says so. Pure vegetarian: absolutely no meat of any kind. Extreme macro, 100 mm, shallow depth of field, 30° elevation, of the finished Burrata e Pesto: a basil pesto base, mozzarella, halved cherry tomatoes, and one whole burrata torn open in the centre after the bake, cream spilling out. The most beautiful 10 cm of the pizza fills the frame: blistered crust edge in the foreground, toppings glistening behind. In the light of the "The showpiece" set, the same light as that set\'s hero.
 ```
 
 ### PROPS-07 · `prop-01.png` … · cut-outs · 2048×2048 each
@@ -330,10 +330,10 @@ Photorealistic editorial food photograph, shot on a Hasselblad medium-format cam
 ### SET-03-empty · `set-empty.webp` · 3840×2160
 The set with no pizza, for the build sequence and transitions. Make it by editing the hero: remove the pizza, keep everything else identical.
 ```
-Edit this image: remove the pizza completely and reconstruct the a dark warm cheese cellar where it was. Keep the camera, light, props and colour exactly the same. No pizza, no plate, no text.
+Edit this image: remove the pizza completely and reconstruct the dark warm cheese cellar where it was. Keep the camera, light, props and colour exactly the same. No pizza, no plate, no text.
 ```
 
-### BUILD-03 · `build-01.webp` … `build-07.webp` · 2048×2048 each
+### BUILD-03 · `build-01.webp` … `build-06.webp` · 2048×2048 each
 Top-down, camera locked exactly overhead, every stage the SAME pizza. Make stage 01 from a prompt, then every following stage by *editing* the previous one.
 
 - `build-01.webp`
@@ -375,7 +375,7 @@ Locked overhead camera. A pizzaiolo's hands (no face) build the pizza in real ti
 ### MACRO-03 · `macro.webp` · 3840×2160
 The chapter's opening frame. One detail fills the frame.
 ```
-Photorealistic editorial food photograph, shot on a Hasselblad medium-format camera, 90 mm lens, f/5.6, ISO 100. Neapolitan-style sourdough pizza, 12-inch: puffy irregular cornicione with leopard-spotted charred blistering, airy pockets, thin supple centre, a little flour on the underside. Real, slightly imperfect, hand-made. True-to-life colour, fine film grain, no HDR, no lens flare, no text, no people unless the prompt says so. Pure vegetarian: absolutely no meat of any kind. Extreme macro, 100 mm, shallow depth of field, 30° elevation, of the finished Quattro Formaggi: a white garlic-cream base, mozzarella, cheddar, parmesan and torn burrata, finished after the bake with a swirl of Kokum Hot Honey. The most beautiful 10 cm of the pizza fills the frame: blistered crust edge in the foreground, toppings glistening behind. Light of the "The cheese room" set: candle-warm light with deep shadows.
+Photorealistic editorial food photograph, shot on a Hasselblad medium-format camera, 90 mm lens, f/5.6, ISO 100. Neapolitan-style sourdough pizza, 12-inch: puffy irregular cornicione with leopard-spotted charred blistering, airy pockets, thin supple centre, a little flour on the underside. Real, slightly imperfect, hand-made. True-to-life colour, fine film grain, no HDR, no lens flare, no text, no people unless the prompt says so. Pure vegetarian: absolutely no meat of any kind. Extreme macro, 100 mm, shallow depth of field, 30° elevation, of the finished Quattro Formaggi: a white garlic-cream base, mozzarella, cheddar, parmesan and torn burrata, finished after the bake with a swirl of Kokum Hot Honey. The most beautiful 10 cm of the pizza fills the frame: blistered crust edge in the foreground, toppings glistening behind. In the light of the "The cheese room" set, the same light as that set\'s hero.
 ```
 
 ### PROPS-03 · `prop-01.png` … · cut-outs · 2048×2048 each
@@ -417,7 +417,7 @@ The set with no pizza, for the build sequence and transitions. Make it by editin
 Edit this image: remove the pizza completely and reconstruct the rust-orange linen on a farmhouse table where it was. Keep the camera, light, props and colour exactly the same. No pizza, no plate, no text.
 ```
 
-### BUILD-04 · `build-01.webp` … `build-07.webp` · 2048×2048 each
+### BUILD-04 · `build-01.webp` … `build-06.webp` · 2048×2048 each
 Top-down, camera locked exactly overhead, every stage the SAME pizza. Make stage 01 from a prompt, then every following stage by *editing* the previous one.
 
 - `build-01.webp`
@@ -459,7 +459,7 @@ Locked overhead camera. A pizzaiolo's hands (no face) build the pizza in real ti
 ### MACRO-04 · `macro.webp` · 3840×2160
 The chapter's opening frame. One detail fills the frame.
 ```
-Photorealistic editorial food photograph, shot on a Hasselblad medium-format camera, 90 mm lens, f/5.6, ISO 100. Neapolitan-style sourdough pizza, 12-inch: puffy irregular cornicione with leopard-spotted charred blistering, airy pockets, thin supple centre, a little flour on the underside. Real, slightly imperfect, hand-made. True-to-life colour, fine film grain, no HDR, no lens flare, no text, no people unless the prompt says so. Pure vegetarian: absolutely no meat of any kind. Extreme macro, 100 mm, shallow depth of field, 30° elevation, of the finished Zucca e Timo: a white garlic-cream base, mozzarella and parmesan, chunks of roasted pumpkin, caramelised onion, finished with thyme oil. The most beautiful 10 cm of the pizza fills the frame: blistered crust edge in the foreground, toppings glistening behind. Light of the "Harvest table" set: low golden autumn sun from the side.
+Photorealistic editorial food photograph, shot on a Hasselblad medium-format camera, 90 mm lens, f/5.6, ISO 100. Neapolitan-style sourdough pizza, 12-inch: puffy irregular cornicione with leopard-spotted charred blistering, airy pockets, thin supple centre, a little flour on the underside. Real, slightly imperfect, hand-made. True-to-life colour, fine film grain, no HDR, no lens flare, no text, no people unless the prompt says so. Pure vegetarian: absolutely no meat of any kind. Extreme macro, 100 mm, shallow depth of field, 30° elevation, of the finished Zucca e Timo: a white garlic-cream base, mozzarella and parmesan, chunks of roasted pumpkin, caramelised onion, finished with thyme oil. The most beautiful 10 cm of the pizza fills the frame: blistered crust edge in the foreground, toppings glistening behind. In the light of the "Harvest table" set, the same light as that set\'s hero.
 ```
 
 ### PROPS-04 · `prop-01.png` … · cut-outs · 2048×2048 each
@@ -501,7 +501,7 @@ The set with no pizza, for the build sequence and transitions. Make it by editin
 Edit this image: remove the pizza completely and reconstruct the worn terracotta tiles where it was. Keep the camera, light, props and colour exactly the same. No pizza, no plate, no text.
 ```
 
-### BUILD-08 · `build-01.webp` … `build-07.webp` · 2048×2048 each
+### BUILD-08 · `build-01.webp` … `build-06.webp` · 2048×2048 each
 Top-down, camera locked exactly overhead, every stage the SAME pizza. Make stage 01 from a prompt, then every following stage by *editing* the previous one.
 
 - `build-01.webp`
@@ -543,7 +543,7 @@ Locked overhead camera. A pizzaiolo's hands (no face) build the pizza in real ti
 ### MACRO-08 · `macro.webp` · 3840×2160
 The chapter's opening frame. One detail fills the frame.
 ```
-Photorealistic editorial food photograph, shot on a Hasselblad medium-format camera, 90 mm lens, f/5.6, ISO 100. Neapolitan-style sourdough pizza, 12-inch: puffy irregular cornicione with leopard-spotted charred blistering, airy pockets, thin supple centre, a little flour on the underside. Real, slightly imperfect, hand-made. True-to-life colour, fine film grain, no HDR, no lens flare, no text, no people unless the prompt says so. Pure vegetarian: absolutely no meat of any kind. Extreme macro, 100 mm, shallow depth of field, 30° elevation, of the finished Patate e Rosmarino: a white garlic-cream base, mozzarella and parmesan, overlapping paper-thin potato slices, finished with rosemary oil. The most beautiful 10 cm of the pizza fills the frame: blistered crust edge in the foreground, toppings glistening behind. Light of the "Roman evening" set: golden-hour trattoria light.
+Photorealistic editorial food photograph, shot on a Hasselblad medium-format camera, 90 mm lens, f/5.6, ISO 100. Neapolitan-style sourdough pizza, 12-inch: puffy irregular cornicione with leopard-spotted charred blistering, airy pockets, thin supple centre, a little flour on the underside. Real, slightly imperfect, hand-made. True-to-life colour, fine film grain, no HDR, no lens flare, no text, no people unless the prompt says so. Pure vegetarian: absolutely no meat of any kind. Extreme macro, 100 mm, shallow depth of field, 30° elevation, of the finished Patate e Rosmarino: a white garlic-cream base, mozzarella and parmesan, overlapping paper-thin potato slices, finished with rosemary oil. The most beautiful 10 cm of the pizza fills the frame: blistered crust edge in the foreground, toppings glistening behind. In the light of the "Roman evening" set, the same light as that set\'s hero.
 ```
 
 ### PROPS-08 · `prop-01.png` … · cut-outs · 2048×2048 each
@@ -584,10 +584,10 @@ Photorealistic editorial food photograph, shot on a Hasselblad medium-format cam
 ### SET-02-empty · `set-empty.webp` · 3840×2160
 The set with no pizza, for the build sequence and transitions. Make it by editing the hero: remove the pizza, keep everything else identical.
 ```
-Edit this image: remove the pizza completely and reconstruct the a sun-faded green painted wooden market table where it was. Keep the camera, light, props and colour exactly the same. No pizza, no plate, no text.
+Edit this image: remove the pizza completely and reconstruct the sun-faded green painted wooden market table where it was. Keep the camera, light, props and colour exactly the same. No pizza, no plate, no text.
 ```
 
-### BUILD-02 · `build-01.webp` … `build-06.webp` · 2048×2048 each
+### BUILD-02 · `build-01.webp` … `build-05.webp` · 2048×2048 each
 Top-down, camera locked exactly overhead, every stage the SAME pizza. Make stage 01 from a prompt, then every following stage by *editing* the previous one.
 
 - `build-01.webp`
@@ -625,7 +625,7 @@ Locked overhead camera. A pizzaiolo's hands (no face) build the pizza in real ti
 ### MACRO-02 · `macro.webp` · 3840×2160
 The chapter's opening frame. One detail fills the frame.
 ```
-Photorealistic editorial food photograph, shot on a Hasselblad medium-format camera, 90 mm lens, f/5.6, ISO 100. Neapolitan-style sourdough pizza, 12-inch: puffy irregular cornicione with leopard-spotted charred blistering, airy pockets, thin supple centre, a little flour on the underside. Real, slightly imperfect, hand-made. True-to-life colour, fine film grain, no HDR, no lens flare, no text, no people unless the prompt says so. Pure vegetarian: absolutely no meat of any kind. Extreme macro, 100 mm, shallow depth of field, 30° elevation, of the finished Il Giardino: San Marzano tomato sauce, melted mozzarella, sliced peppers, onion, sliced mushroom, sweet corn and olives. The most beautiful 10 cm of the pizza fills the frame: blistered crust edge in the foreground, toppings glistening behind. Light of the "Market garden" set: fresh morning light with soft shadows.
+Photorealistic editorial food photograph, shot on a Hasselblad medium-format camera, 90 mm lens, f/5.6, ISO 100. Neapolitan-style sourdough pizza, 12-inch: puffy irregular cornicione with leopard-spotted charred blistering, airy pockets, thin supple centre, a little flour on the underside. Real, slightly imperfect, hand-made. True-to-life colour, fine film grain, no HDR, no lens flare, no text, no people unless the prompt says so. Pure vegetarian: absolutely no meat of any kind. Extreme macro, 100 mm, shallow depth of field, 30° elevation, of the finished Il Giardino: San Marzano tomato sauce, melted mozzarella, sliced peppers, onion, sliced mushroom, sweet corn and olives. The most beautiful 10 cm of the pizza fills the frame: blistered crust edge in the foreground, toppings glistening behind. In the light of the "Market garden" set, the same light as that set\'s hero.
 ```
 
 ### PROPS-02 · `prop-01.png` … · cut-outs · 2048×2048 each
@@ -677,7 +677,7 @@ The set with no pizza, for the build sequence and transitions. Make it by editin
 Edit this image: remove the pizza completely and reconstruct the black slate in near darkness where it was. Keep the camera, light, props and colour exactly the same. No pizza, no plate, no text.
 ```
 
-### BUILD-05 · `build-01.webp` … `build-07.webp` · 2048×2048 each
+### BUILD-05 · `build-01.webp` … `build-06.webp` · 2048×2048 each
 Top-down, camera locked exactly overhead, every stage the SAME pizza. Make stage 01 from a prompt, then every following stage by *editing* the previous one.
 
 - `build-01.webp`
@@ -719,7 +719,7 @@ Locked overhead camera. A pizzaiolo's hands (no face) build the pizza in real ti
 ### MACRO-05 · `macro.webp` · 3840×2160
 The chapter's opening frame. One detail fills the frame.
 ```
-Photorealistic editorial food photograph, shot on a Hasselblad medium-format camera, 90 mm lens, f/5.6, ISO 100. Neapolitan-style sourdough pizza, 12-inch: puffy irregular cornicione with leopard-spotted charred blistering, airy pockets, thin supple centre, a little flour on the underside. Real, slightly imperfect, hand-made. True-to-life colour, fine film grain, no HDR, no lens flare, no text, no people unless the prompt says so. Pure vegetarian: absolutely no meat of any kind. Extreme macro, 100 mm, shallow depth of field, 30° elevation, of the finished Diavola Piccante: [BASE PENDING Q1] mozzarella, sliced jalapeño, fire-roasted peppers, pickled chilli, finished with house chilli oil. The most beautiful 10 cm of the pizza fills the frame: blistered crust edge in the foreground, toppings glistening behind. Light of the "The fire" set: a hot red-orange ember glow from the right and a cool rim light from the left.
+Photorealistic editorial food photograph, shot on a Hasselblad medium-format camera, 90 mm lens, f/5.6, ISO 100. Neapolitan-style sourdough pizza, 12-inch: puffy irregular cornicione with leopard-spotted charred blistering, airy pockets, thin supple centre, a little flour on the underside. Real, slightly imperfect, hand-made. True-to-life colour, fine film grain, no HDR, no lens flare, no text, no people unless the prompt says so. Pure vegetarian: absolutely no meat of any kind. Extreme macro, 100 mm, shallow depth of field, 30° elevation, of the finished Diavola Piccante: [BASE PENDING Q1] mozzarella, sliced jalapeño, fire-roasted peppers, pickled chilli, finished with house chilli oil. The most beautiful 10 cm of the pizza fills the frame: blistered crust edge in the foreground, toppings glistening behind. In the light of the "The fire" set, the same light as that set\'s hero.
 ```
 
 ### PROPS-05 · `prop-01.png` … · cut-outs · 2048×2048 each
@@ -760,10 +760,10 @@ Photorealistic editorial food photograph, shot on a Hasselblad medium-format cam
 ### SET-06-empty · `set-empty.webp` · 3840×2160
 The set with no pizza, for the build sequence and transitions. Make it by editing the hero: remove the pizza, keep everything else identical.
 ```
-Edit this image: remove the pizza completely and reconstruct the a bed of moss and bark with a few fallen leaves where it was. Keep the camera, light, props and colour exactly the same. No pizza, no plate, no text.
+Edit this image: remove the pizza completely and reconstruct the bed of moss and bark with a few fallen leaves where it was. Keep the camera, light, props and colour exactly the same. No pizza, no plate, no text.
 ```
 
-### BUILD-06 · `build-01.webp` … `build-07.webp` · 2048×2048 each
+### BUILD-06 · `build-01.webp` … `build-06.webp` · 2048×2048 each
 Top-down, camera locked exactly overhead, every stage the SAME pizza. Make stage 01 from a prompt, then every following stage by *editing* the previous one.
 
 - `build-01.webp`
@@ -805,7 +805,7 @@ Locked overhead camera. A pizzaiolo's hands (no face) build the pizza in real ti
 ### MACRO-06 · `macro.webp` · 3840×2160
 The chapter's opening frame. One detail fills the frame.
 ```
-Photorealistic editorial food photograph, shot on a Hasselblad medium-format camera, 90 mm lens, f/5.6, ISO 100. Neapolitan-style sourdough pizza, 12-inch: puffy irregular cornicione with leopard-spotted charred blistering, airy pockets, thin supple centre, a little flour on the underside. Real, slightly imperfect, hand-made. True-to-life colour, fine film grain, no HDR, no lens flare, no text, no people unless the prompt says so. Pure vegetarian: absolutely no meat of any kind. Extreme macro, 100 mm, shallow depth of field, 30° elevation, of the finished Funghi al Tartufo: a white base [PENDING Q3], mozzarella and parmesan, mixed mushrooms [varieties PENDING Q4], finished with truffle oil, no truffle shavings. The most beautiful 10 cm of the pizza fills the frame: blistered crust edge in the foreground, toppings glistening behind. Light of the "Forest floor" set: cool misty shade pierced by one warm beam of sunlight.
+Photorealistic editorial food photograph, shot on a Hasselblad medium-format camera, 90 mm lens, f/5.6, ISO 100. Neapolitan-style sourdough pizza, 12-inch: puffy irregular cornicione with leopard-spotted charred blistering, airy pockets, thin supple centre, a little flour on the underside. Real, slightly imperfect, hand-made. True-to-life colour, fine film grain, no HDR, no lens flare, no text, no people unless the prompt says so. Pure vegetarian: absolutely no meat of any kind. Extreme macro, 100 mm, shallow depth of field, 30° elevation, of the finished Funghi al Tartufo: a white base [PENDING Q3], mozzarella and parmesan, mixed mushrooms [varieties PENDING Q4], finished with truffle oil, no truffle shavings. The most beautiful 10 cm of the pizza fills the frame: blistered crust edge in the foreground, toppings glistening behind. In the light of the "Forest floor" set, the same light as that set\'s hero.
 ```
 
 ### PROPS-06 · `prop-01.png` … · cut-outs · 2048×2048 each
