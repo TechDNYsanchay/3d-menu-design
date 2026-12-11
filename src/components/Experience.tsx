@@ -12,6 +12,7 @@ import Finale from "./ui/Finale";
 import Backdrop from "./ui/Backdrop";
 import DevTag from "./ui/DevTag";
 import StaticStage from "./ui/StaticStage";
+import ErrorBoundary from "./ErrorBoundary";
 
 const Stage = dynamic(() => import("./canvas/Stage"), { ssr: false });
 
@@ -100,7 +101,7 @@ export default function Experience() {
   return (
     <>
       <Backdrop />
-      {immersive ? <Stage /> : ready ? <StaticStage /> : null}
+      {immersive ? <ErrorBoundary fallback={<StaticStage />}><Stage /></ErrorBoundary> : ready ? <StaticStage /> : null}
       <Nav lenis={lenis} />
       <main className="relative z-10">
         <section ref={openingRef} id="pizzeria" className="relative h-[100svh]">
