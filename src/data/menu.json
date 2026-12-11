@@ -1,0 +1,162 @@
+{
+  "$comment": "Customer-facing data only. Source: 'SOBO Patty - Menu Engineering.xlsx', sheet 'Menu', section 01 (Dec 2026). Internal columns (Item Placeholder, Kitchen Note, Remarks) are deliberately excluded. Do not add ingredients, prices, times or temperatures that are not in the workbook. Fields marked 'tbc' await client confirmation (see docs/INGREDIENT_VERIFICATION.md).",
+  "brand": {
+    "name": "SoBo Patty",
+    "tagline": "The Art of Pizza",
+    "strapline": "Eight creations. One house dough. Endless character.",
+    "concept": "Premium, pure-vegetarian sourdough pizzeria",
+    "location": "Belgaum, Karnataka",
+    "closingLine": "Good things take dough."
+  },
+  "collection": {
+    "title": "Signature Pizzas",
+    "subtitle": "Sourdough or Neapolitan",
+    "crusts": [
+      { "id": "classic", "name": "Classic", "note": "Soft, airy Neapolitan rise" },
+      { "id": "thin-crisp", "name": "Thin & Crisp", "note": "Lighter ball, rolled and docked" }
+    ],
+    "crustPriceNote": "Choose your crust. Same price.",
+    "sizes": [
+      { "id": "regular", "name": "Regular", "inches": 9 },
+      { "id": "large", "name": "Large", "inches": 12 }
+    ],
+    "halfAndHalf": { "name": "The perfect half", "availableOn": ["large"], "note": "Two pizzas on one Large" }
+  },
+  "ingredients": {
+    "base-sourdough": { "name": "House sourdough", "kind": "base", "family": "dough" },
+    "sauce-san-marzano": { "name": "San Marzano tomato", "kind": "sauce", "family": "red" },
+    "sauce-garlic-cream": { "name": "Garlic cream", "kind": "sauce", "family": "white", "aka": ["White garlic-cream base", "White base"] },
+    "sauce-basil-pesto": { "name": "Basil pesto", "kind": "sauce", "family": "green" },
+    "fior-di-latte": { "name": "Fior di latte", "kind": "cheese" },
+    "mozzarella": { "name": "Mozzarella", "kind": "cheese" },
+    "cheddar": { "name": "Cheddar", "kind": "cheese" },
+    "parmesan": { "name": "Parmesan", "kind": "cheese" },
+    "burrata": { "name": "Burrata", "kind": "cheese" },
+    "basil": { "name": "Hand-torn basil", "kind": "fresh" },
+    "cherry-tomatoes": { "name": "Cherry tomatoes", "kind": "topping" },
+    "peppers": { "name": "Peppers", "kind": "topping" },
+    "onion": { "name": "Onion", "kind": "topping" },
+    "mushroom": { "name": "Mushroom", "kind": "topping" },
+    "mixed-mushrooms": { "name": "Mixed mushrooms", "kind": "topping" },
+    "sweet-corn": { "name": "Sweet corn", "kind": "topping" },
+    "olives": { "name": "Olives", "kind": "topping" },
+    "roasted-pumpkin": { "name": "Roasted pumpkin", "kind": "topping" },
+    "caramelised-onion": { "name": "Caramelised onion", "kind": "topping" },
+    "jalapeno": { "name": "Jalapeño", "kind": "topping" },
+    "fire-roasted-peppers": { "name": "Fire-roasted peppers", "kind": "topping" },
+    "pickled-chilli": { "name": "Pickled chilli", "kind": "topping" },
+    "thin-sliced-potato": { "name": "Thin-sliced potato", "kind": "topping" },
+    "extra-virgin-olive-oil": { "name": "Extra virgin olive oil", "kind": "finish" },
+    "olio-al-rosmarino": { "name": "Rosemary oil", "kind": "finish", "italian": "Olio al Rosmarino" },
+    "olio-al-timo": { "name": "Thyme oil", "kind": "finish", "italian": "Olio al Timo" },
+    "olio-piccante": { "name": "House chilli oil", "kind": "finish", "italian": "Olio Piccante" },
+    "olio-al-tartufo": { "name": "Truffle oil", "kind": "finish", "italian": "Olio al Tartufo" },
+    "kokum-hot-honey": { "name": "Kokum Hot Honey", "kind": "finish" }
+  },
+  "pizzas": [
+    {
+      "chapter": 1,
+      "slug": "margherita-classica",
+      "code": "MC",
+      "name": "Margherita Classica",
+      "theme": "The Italian Original",
+      "description": "San Marzano tomato, fior di latte and hand-torn basil, finished with extra virgin olive oil on our house sourdough. The benchmark every great pizzeria is judged on.",
+      "veg": true,
+      "spice": "Low",
+      "base": "sauce-san-marzano",
+      "layers": ["base-sourdough", "sauce-san-marzano", "fior-di-latte", "basil", "extra-virgin-olive-oil", "olio-al-rosmarino"],
+      "tbc": []
+    },
+    {
+      "chapter": 2,
+      "slug": "il-giardino",
+      "code": "IG",
+      "name": "Il Giardino",
+      "theme": "A Garden in Every Bite",
+      "description": "Peppers, onion, mushroom, sweet corn and olives over San Marzano sauce and melted mozzarella. A garden of colour and the easy choice for the whole table.",
+      "veg": true,
+      "spice": "Low",
+      "base": "sauce-san-marzano",
+      "layers": ["base-sourdough", "sauce-san-marzano", "mozzarella", "peppers", "onion", "mushroom", "sweet-corn", "olives"],
+      "tbc": ["olio-al-rosmarino"]
+    },
+    {
+      "chapter": 3,
+      "slug": "quattro-formaggi",
+      "code": "QF",
+      "name": "Quattro Formaggi",
+      "theme": "Four Shades of Indulgence",
+      "description": "A white garlic-cream base layered with mozzarella, cheddar, parmesan and burrata, finished after the bake with a swirl of Kokum Hot Honey. Our most indulgent pizza.",
+      "veg": true,
+      "spice": "Low",
+      "base": "sauce-garlic-cream",
+      "layers": ["base-sourdough", "sauce-garlic-cream", "mozzarella", "cheddar", "parmesan", "burrata", "kokum-hot-honey"],
+      "tbc": []
+    },
+    {
+      "chapter": 4,
+      "slug": "zucca-e-timo",
+      "code": "ZT",
+      "name": "Zucca e Timo",
+      "theme": "Autumn on a Crust",
+      "description": "Roasted pumpkin, caramelised onion, mozzarella and parmesan on a white base, finished with fragrant thyme oil. Seasonal, softly sweet and chef-led.",
+      "veg": true,
+      "spice": "Low",
+      "base": "sauce-garlic-cream",
+      "layers": ["base-sourdough", "sauce-garlic-cream", "mozzarella", "parmesan", "roasted-pumpkin", "caramelised-onion", "olio-al-timo"],
+      "tbc": []
+    },
+    {
+      "chapter": 5,
+      "slug": "diavola-piccante",
+      "code": "DP",
+      "name": "Diavola Piccante",
+      "theme": "Beautifully Fiery",
+      "description": "Jalapeño, fire-roasted peppers and pickled chilli with mozzarella, finished with house chilli oil. The fiery pick for the bold.",
+      "veg": true,
+      "spice": "High",
+      "base": "tbc",
+      "layers": ["base-sourdough", "mozzarella", "jalapeno", "fire-roasted-peppers", "pickled-chilli", "olio-piccante"],
+      "tbc": ["sauce-san-marzano"]
+    },
+    {
+      "chapter": 6,
+      "slug": "funghi-al-tartufo",
+      "code": "FT",
+      "name": "Funghi al Tartufo",
+      "theme": "From the Forest",
+      "description": "Mixed mushrooms, mozzarella and parmesan on a white base, finished at the pass with truffle oil. Earthy, aromatic and the premium anchor of the menu.",
+      "veg": true,
+      "spice": "Low",
+      "base": "sauce-garlic-cream",
+      "layers": ["base-sourdough", "sauce-garlic-cream", "mozzarella", "parmesan", "mixed-mushrooms", "olio-al-tartufo"],
+      "tbc": ["sauce-garlic-cream", "olio-al-rosmarino"]
+    },
+    {
+      "chapter": 7,
+      "slug": "burrata-e-pesto",
+      "code": "BP",
+      "name": "Burrata e Pesto",
+      "theme": "The Centre of Attention",
+      "description": "Basil pesto, cherry tomatoes and mozzarella, crowned with a whole burrata torn open after the bake. The showpiece pizza and the most photographed.",
+      "veg": true,
+      "spice": "Low",
+      "base": "sauce-basil-pesto",
+      "layers": ["base-sourdough", "sauce-basil-pesto", "mozzarella", "cherry-tomatoes", "burrata"],
+      "tbc": []
+    },
+    {
+      "chapter": 8,
+      "slug": "patate-e-rosmarino",
+      "code": "PR",
+      "name": "Patate e Rosmarino",
+      "theme": "The Roman Comfort",
+      "description": "Thin-sliced potato, garlic cream, mozzarella and parmesan, finished with rosemary oil. A Roman-style white pizza.",
+      "veg": true,
+      "spice": "Low",
+      "base": "sauce-garlic-cream",
+      "layers": ["base-sourdough", "sauce-garlic-cream", "mozzarella", "parmesan", "thin-sliced-potato", "olio-al-rosmarino"],
+      "tbc": []
+    }
+  ]
+}
