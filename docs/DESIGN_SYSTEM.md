@@ -1,9 +1,21 @@
 # DESIGN SYSTEM — SoBo Patty, The Art of Pizza
 
-A cosy, cinematic Italian aesthetic, matched to the supplied concept board: a near-black stage, the pizza alone in a pool of warm oven light, cream serif type and gold hairlines, and a little handwriting. Every screen should look art-directed, with the pizza as the subject and everything else as the dark room it sits in.
-
-> **Revision (Phase 3 restyle).** The first prototype used parchment panels on a bright walnut table. It was changed to the concept board's low-key direction: ink backgrounds (`#0C0E0B`), dark glass panels with a gold hairline, porcelain text, chapter number and tagline set in gold small caps, flour dust and an ember backlight in the exploded view. Parchment is now reserved for the receipt.
-
+> **Revision (Phase 3, Mercato poster direction, current).** The site now follows the direction below. Where a later section conflicts with it, this block wins; the sections are kept as the record of the two earlier directions (walnut-table prototype, then the dark cinematic restyle) until the next doc pass.
+>
+> **Direction**
+> - **Product.** An interactive menu that lets a guest look at each of SoBo Patty's eight pure-veg sourdough pizzas, take it apart layer by layer, and choose a crust and size.
+> - **Character.** Sunny, hand-stamped, generous.
+> - **World.** An Italian street market at noon: printed posters, paper price tags, rubber stamps, round produce stickers, the scalloped edge of a pizza box.
+> - **Moments.** The pizza itself (hero photograph with a hard print-offset shadow) and the exploded ingredient stack. Everything else is flat paper and ink.
+> - **Signature.** A rubber-stamp ring around every chapter number.
+>
+> **Colour.** Paper `#fff4e1` is the base. Ink `#1b1612` carries text, borders and hard offset shadows (`8px 8px 0`). Each chapter paints the whole field one saturated colour from its atmosphere in `src/data/chapters.ts`: basil `#2e8b4f`, butter `#f6c945`, pumpkin `#f08a2a`, chilli `#d62431`, porcini `#b9732f`, pesto `#7cc242`, potato `#ebb630`, tomato `#e8432e`. Text on a field is cream or ink, chosen per chapter (`fg`). No gradients, no glass, no grain.
+>
+> **Type.** Fraunces (variable, `opsz` 144, `SOFT` 100, `WONK` 1) for display at `clamp(56px, 11vw, 160px)` on the opening and `clamp(44px, 7.6vw, 118px)` in the theatre. Instrument Sans 400/500/600 for the interface. Caveat only for the ingredient notes and the layer legend.
+>
+> **Components.** `.card` paper panel with a 2px ink border, 16px radius and hard shadow. `.stamp` / `.stamp-sm` double-ring rubber stamp rotated -8°. `.sticker` 72px round sticker rotated -9° (Pure veg, Spice). `.cta` ink button that lifts 2px with a 4px offset shadow on hover. `.seg` ink-outlined pills for crust and size. `.scalloped` pizza-box edge between sections. Prototype assets carry a `.chip` labelled "Prototype asset".
+>
+> **Motion.** One easing (`--ease-out-expo`), short durations, no looping decoration. The exploded view tweens 1.8 s open / 1.4 s closed (0.7 / 0.6 under reduced motion); reduced motion keeps the 3D and only drops the reveal animation.
 ## 1. Colour
 
 ### Core palette (from the brief)

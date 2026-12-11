@@ -24,7 +24,8 @@ export interface LayerConfig {
   blurb: string; // one-line culinary description, pending client sign-off
   placeholder?: boolean;
 }
-export interface Atmosphere { bg: string; accent: string; key: string; label: string; table: string }
+/** Poster colour field per chapter: the field, the text colour that reads on it, and a sticker accent. */
+export interface Atmosphere { bg: string; fg: string; accent: string; label: string }
 export interface ChapterConfig {
   slug: string;
   hero45?: string;
@@ -67,13 +68,13 @@ const basil: Piece[] = [
 ];
 
 const ATMOS: Record<string, Atmosphere> = {
-  "il-giardino": { bg: "#0f140f", accent: "#7f9a5c", key: "#ffd9a0", label: "Herb garden", table: "#2a2a1c" },
-  "quattro-formaggi": { bg: "#15120b", accent: "#c8a16a", key: "#ffc978", label: "Candlelit ivory", table: "#2e2415" },
-  "zucca-e-timo": { bg: "#160f09", accent: "#c96a3c", key: "#ffb067", label: "Golden hour", table: "#2f1f12" },
-  "diavola-piccante": { bg: "#160a08", accent: "#d14a2a", key: "#ff6a3c", label: "Ember light", table: "#2c130e" },
-  "funghi-al-tartufo": { bg: "#0f100c", accent: "#b9a071", key: "#e9d2a3", label: "From the forest", table: "#24221a" },
-  "burrata-e-pesto": { bg: "#0e120c", accent: "#8aa16a", key: "#ffe3b0", label: "Bright sun", table: "#262a1c" },
-  "patate-e-rosmarino": { bg: "#14110b", accent: "#c8a16a", key: "#ffd49a", label: "Roman kitchen", table: "#2b2316" },
+  "il-giardino": { bg: "#2e8b4f", fg: "#fff4e1", accent: "#f6c945", label: "Basil green" },
+  "quattro-formaggi": { bg: "#f6c945", fg: "#1b1612", accent: "#e8432e", label: "Butter yellow" },
+  "zucca-e-timo": { bg: "#f08a2a", fg: "#1b1612", accent: "#2e8b4f", label: "Pumpkin" },
+  "diavola-piccante": { bg: "#d62431", fg: "#fff4e1", accent: "#f6c945", label: "Chilli red" },
+  "funghi-al-tartufo": { bg: "#b9732f", fg: "#fff4e1", accent: "#f6c945", label: "Porcini brown" },
+  "burrata-e-pesto": { bg: "#7cc242", fg: "#1b1612", accent: "#e8432e", label: "Pesto green" },
+  "patate-e-rosmarino": { bg: "#ebb630", fg: "#1b1612", accent: "#2e8b4f", label: "Potato gold" },
 };
 
 export const CHAPTERS: ChapterConfig[] = [
@@ -82,7 +83,7 @@ export const CHAPTERS: ChapterConfig[] = [
     hero45: `${A}/pizzas/margherita-classica/hero-45.png`,
     topDown: `${A}/pizzas/margherita-classica/top-down.png`,
     macro: `${A}/pizzas/margherita-classica/macro.webp`,
-    atmosphere: { bg: "#120d0a", accent: "#b34c35", key: "#ffb36b", label: "Oven light", table: "#2e2016" },
+    atmosphere: { bg: "#e8432e", fg: "#fff4e1", accent: "#2e8b4f", label: "Tomato red" },
     placeholders: ["fior di latte sprites (low-res crop)", "Thin & Crisp base (pending asset)"],
     layers: [
       { id: "base-sourdough", kind: "disc", height: 0, texture: `${A}/ingredients/base-sourdough.png`, diameter: 1.0, enter: { from: "spin", delay: 0, duration: 1.4 }, blurb: "Our one house dough, naturally leavened, stretched by hand and baked until the rim blisters." },

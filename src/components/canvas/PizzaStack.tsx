@@ -6,7 +6,7 @@ import { useTexture, Html, Line } from "@react-three/drei";
 import type { ChapterConfig, LayerConfig } from "@/data/chapters";
 import { INGREDIENTS } from "@/data/chapters";
 import { useExperience } from "@/lib/store";
-import { FILL, drizzleTexture, shadowTexture, stageInput } from "./textures";
+import { FILL, drizzleTexture, shadowTexture, silhouetteTexture, stageInput } from "./textures";
 
 const smooth = (t: number, a = 0, b = 1) => {
   const x = Math.min(1, Math.max(0, (t - a) / (b - a)));
@@ -72,11 +72,11 @@ function ContactShadow() {
   const mat = useRef<THREE.MeshBasicMaterial>(null);
   useFrame(() => {
     const s = useExperience.getState();
-    if (mat.current) mat.current.opacity = 0.55 * (1 - 0.5 * s.explode);
+    if (mat.current) mat.current.opacity = s.explode > 0.02 ? 1 : 0;
   });
   return (
-    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0.03, 0.002, 0.05]} renderOrder={-1}>
-      <planeGeometry args={[1.35, 1.35]} />
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0.12, 0.002, 0.1]} renderOrder={-1}>
+      <planeGeometry args={[1.4, 1.4]} />
       <meshBasicMaterial ref={mat} map={tex} transparent depthWrite={false} toneMapped={false} />
     </mesh>
   );
@@ -90,10 +90,13 @@ function HeroBillboard({ url }: { url: string }) {
   const { camera } = useThree();
   const aspect = (img(tex).height ?? 1024) / (img(tex).width ?? 1536);
   const w = 1 / FILL.hero45;
+  const shadow = useMemo(() => silhouetteTexture(img(tex) as HTMLImageElement), [tex]);
+  const shadowMat = useRef<THREE.MeshBasicMaterial>(null);
   useFrame(() => {
     const s = useExperience.getState();
     const m = mesh.current;
     if (!m) return;
+    if (shadowMat.current && mat.current) shadowMat.current.opacity = mat.current.opacity;
     m.quaternion.copy(camera.quaternion);
     // tilt with drag in the assembled state (the honest 2.5D tier)
     stageInput.tiltX += (stageInput.tiltTarget - stageInput.tiltX) * 0.1;
@@ -105,6 +108,11 @@ function HeroBillboard({ url }: { url: string }) {
     <mesh ref={mesh} position={[0, (w * aspect) / 2 - 0.1, 0]} renderOrder={50}>
       <planeGeometry args={[w, w * aspect]} />
       <meshBasicMaterial ref={mat} map={tex} transparent depthWrite={false} toneMapped={false} alphaTest={0.02} />
+      {/* print-offset shadow: the same cut-out in flat ink, shifted down and right */}
+      <mesh position={[0.09, -0.08, -0.01]} renderOrder={49}>
+        <planeGeometry args={[w, w * aspect]} />
+        <meshBasicMaterial ref={shadowMat} map={shadow} transparent depthWrite={false} toneMapped={false} alphaTest={0.02} />
+      </mesh>
     </mesh>
   );
 }
@@ -120,7 +128,7 @@ function PrototypeHero({ chapter }: { chapter: ChapterConfig }) {
         <meshBasicMaterial map={tex} transparent depthWrite={false} toneMapped={false} alphaTest={0.05} />
       </mesh>
       <Html position={[0, 0.02, 0.62]} center zIndexRange={[5, 0]} style={{ pointerEvents: "none" }}>
-        <span className="label whitespace-nowrap rounded-sm bg-charcoal/70 px-2 py-1 text-[10px] text-porcelain/80">prototype asset</span>
+        <span className="chip whitespace-nowrap">Prototype asset</span>
       </Html>
     </group>
   );
@@ -133,7 +141,7 @@ function Layers({ chapter }: { chapter: ChapterConfig }) {
   return (
     <group>
       {chapter.layers.map((l, i) => (
-        <Layer key={l.id} layer={l} index={i} count={n} side={i % 2 === 0 ? 1 : -1} />
+        <Layer key={l.id} layer={l} index={i} count={n} side={i % 2 === 0 ? -1 : 1} />
       ))}
       {chapter.topDown && <BakedOverlay url={chapter.topDown} />}
     </group>
@@ -170,8 +178,6 @@ function Layer({ layer, index, count, side }: { layer: LayerConfig; index: numbe
   const lineRef = useRef<{ opacity: number } | null>(null);
   const progress = useLayerMotion(index, count);
   const hoverLift = useRef(0);
-  const shadowTex = useMemo(() => shadowTexture(), []);
-  const shadowMat = useRef<THREE.MeshBasicMaterial>(null);
   const name = INGREDIENTS[layer.id]?.name ?? layer.id;
   const setHovered = useExperience((s) => s.setHovered);
   const narrow = useThree((st) => st.size.width < 640); // phones: the legend carries the names, floating labels would clip
@@ -195,7 +201,6 @@ function Layer({ layer, index, count, side }: { layer: LayerConfig; index: numbe
     const vis = (layer.kind === "drizzle" ? 0.9 : 1) * stackVis;
     for (const m of mats.current) m.opacity = vis * dim;
     g.visible = stackVis > 0.001;
-    if (shadowMat.current) shadowMat.current.opacity = 0.35 * p * stackVis;
     const show = smooth(s.explode, 0.35, 0.6) * (s.exploded ? 1 : 0);
     if (labelRef.current) {
       labelRef.current.style.opacity = String(show * (anyHovered && !hovered ? 0.4 : 1));
@@ -215,18 +220,13 @@ function Layer({ layer, index, count, side }: { layer: LayerConfig; index: numbe
 
   return (
     <group ref={group} renderOrder={index}>
-      {/* soft shadow this layer throws on the one beneath */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0.02, -0.01, 0.03]} renderOrder={index - 0.5}>
-        <planeGeometry args={[layer.diameter ? layer.diameter * 1.15 : 1.05, layer.diameter ? layer.diameter * 1.15 : 1.05]} />
-        <meshBasicMaterial ref={shadowMat} map={shadowTex} transparent depthWrite={false} toneMapped={false} opacity={0} />
-      </mesh>
       {layer.kind === "disc" && <Disc layer={layer} register={register} pointer={pointer} />}
       {layer.kind === "pieces" && <Pieces layer={layer} register={register} pointer={pointer} />}
       {layer.kind === "drizzle" && <Drizzle layer={layer} register={register} pointer={pointer} />}
-      {!narrow && <Line ref={lineRef as never} points={[anchorPos, labelPos]} color="#c8a16a" lineWidth={1} transparent opacity={0} depthWrite={false} />}
+      {!narrow && <Line ref={lineRef as never} points={[anchorPos, labelPos]} color="#1b1612" lineWidth={1.5} transparent opacity={0} depthWrite={false} />}
       {!narrow && <Html position={labelPos} zIndexRange={[20, 10]} style={{ pointerEvents: "none" }} center={false}>
         <div ref={labelRef} className="pointer-events-none select-none" style={{ opacity: 0, transform: `translate(${side === 1 ? "8px" : "calc(-100% - 8px)"}, -50%)`, transition: "opacity 240ms, transform 240ms", whiteSpace: "nowrap" }}>
-          <span className="note text-porcelain drop-shadow-[0_1px_2px_rgba(36,33,29,0.9)]">{name}{layer.placeholder ? " *" : ""}</span>
+          <span className="note text-ink">{name}{layer.placeholder ? " *" : ""}</span>
         </div>
       </Html>}
     </group>

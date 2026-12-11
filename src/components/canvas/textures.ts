@@ -22,10 +22,12 @@ function canvasTexture(key: string, size: number, draw: (ctx: CanvasRenderingCon
 /** Soft radial contact shadow. */
 export const shadowTexture = () =>
   canvasTexture("shadow", 256, (ctx, s) => {
+    // a solid ink disc with a two-pixel feather: a print offset, not a soft shadow
     const g = ctx.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
-    g.addColorStop(0, "rgba(36,33,29,0.9)");
-    g.addColorStop(0.55, "rgba(36,33,29,0.45)");
-    g.addColorStop(1, "rgba(36,33,29,0)");
+    g.addColorStop(0, "rgba(27,22,18,1)");
+    g.addColorStop(0.72, "rgba(27,22,18,1)");
+    g.addColorStop(0.75, "rgba(27,22,18,0)");
+    g.addColorStop(1, "rgba(27,22,18,0)");
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, s, s);
   });
@@ -100,4 +102,15 @@ export const resetStageInput = () => {
   stageInput.yawTarget = 0;
   stageInput.tiltTarget = 0;
   stageInput.zoomTarget = 1;
+};
+
+/** Ink silhouette of an image's alpha, for the print-offset shadow behind the hero cut-out. */
+export const silhouetteTexture = (image: HTMLImageElement | undefined) => {
+  const c = document.createElement("canvas");
+  c.width = image?.width || 2; c.height = image?.height || 2;
+  const ctx = c.getContext("2d")!;
+  if (image) { ctx.drawImage(image, 0, 0); ctx.globalCompositeOperation = "source-in"; ctx.fillStyle = "#1b1612"; ctx.fillRect(0, 0, c.width, c.height); }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
 };

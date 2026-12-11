@@ -115,17 +115,17 @@ export default function Experience() {
         <section ref={theatreRef} id="theatre" className="relative" style={{ height: `${CHAPTERS.length * 100}svh` }}>
           <Theatre />
         </section>
-        <section ref={crustRef} id="crust" className="relative bg-ink">
+        <section ref={crustRef} id="crust" className="scalloped relative -mt-px bg-butter">
           <Crust />
-          <div className="hairline mx-auto max-w-[1200px]" />
+        </section>
+        <section id="half" className="scalloped relative -mt-px bg-basil">
           <Half />
         </section>
-        <section ref={finaleRef} id="finale" className="relative h-[100svh]">
+        <section ref={finaleRef} id="finale" className="scalloped relative -mt-px h-[100svh] bg-tomato">
           <Finale />
         </section>
       </main>
       <DevTag />
-      <div className="grain" aria-hidden />
     </>
   );
 }
