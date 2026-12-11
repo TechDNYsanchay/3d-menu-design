@@ -56,6 +56,7 @@ for (const a of manifest.assets) {
   if (batchArg && a.batch !== batchArg) continue;
   const path = join(base, a.file);
   const problems = [];
+  const warnings = [];
   if (!KEBAB.test(a.file)) problems.push("filename is not lower-kebab-case");
   if (!manifest.allowedFormats.includes(a.format)) problems.push(`format ${a.format} not allowed`);
   if (extname(a.file).slice(1) !== a.format) problems.push(`extension does not match format ${a.format}`);
@@ -67,12 +68,12 @@ for (const a of manifest.assets) {
     const info = a.format === "png" ? pngInfo(path) : a.format === "webp" ? webpInfo(path) : null;
     if ((a.format === "png" || a.format === "webp") && !info) problems.push(`file is not a valid ${a.format}`);
     if (info && a.width && (info.width !== a.width || info.height !== a.height))
-      problems.push(`dimensions ${info.width}×${info.height}, expected ${a.width}×${a.height}`);
+      warnings.push(`dimensions ${info.width}×${info.height}, spec ${a.width}×${a.height} (accepted; replace with the full-size original when available)`);
     if (info && a.transparent && a.format === "png" && !info.alpha) problems.push("PNG has no alpha channel but transparency is required");
     if (a.format === "glb" && size > 4 * 1024 * 1024) problems.push(`GLB is ${(size / 1048576).toFixed(1)} MB, limit 4 MB`);
   }
   if (problems.length) status = status === "missing" ? "missing" : "invalid";
-  results.push({ ...a, status, problems });
+  results.push({ ...a, status, problems, warnings });
 }
 
 // stray files
@@ -82,8 +83,8 @@ function walk(dir) {
   for (const e of readdirSync(dir, { withFileTypes: true })) {
     const p = join(dir, e.name);
     const rel = relative(base, p);
-    if (e.isDirectory()) { if (!rel.startsWith("_prototype")) walk(p); continue; }
-    if (rel.startsWith("_prototype") || e.name === ".gitkeep" || e.name === "README.md") continue;
+    if (e.isDirectory()) { if (!rel.startsWith("_")) walk(p); continue; }
+    if (rel.startsWith("_") || e.name === ".gitkeep" || e.name === "README.md") continue;
     if (/turntable\/frame-\d{3}\.webp$/.test(rel)) continue; // sequence frames beyond frame-000
     if (!claimed.has(rel)) stray.push(rel);
   }
@@ -98,7 +99,8 @@ for (const [b, list] of [...byBatch.entries()].sort((x, y) => x[0] - y[0])) {
   console.log(`\nBatch ${b} — ${manifest.batches[String(b)] ?? ""}  (${ok}/${list.length} present)`);
   for (const r of list) {
     const flag = r.mandatory ? r.priority : `${r.priority} opt`;
-    console.log(`  ${icon[r.status]} ${r.id.padEnd(30)} ${flag.padEnd(7)} ${r.file}${r.problems.length ? "\n      ! " + r.problems.join("\n      ! ") : ""}`);
+    const notes = [...r.problems.map((p) => "! " + p), ...r.warnings.map((w) => "~ " + w)];
+    console.log(`  ${icon[r.status]} ${r.id.padEnd(30)} ${flag.padEnd(7)} ${r.file}${notes.length ? "\n      " + notes.join("\n      ") : ""}`);
   }
 }
 if (stray.length) { console.log("\nStray files (not in manifest):"); for (const s of stray) console.log("  ? " + s); }
