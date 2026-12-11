@@ -298,7 +298,7 @@ function FlourDust() {
     }
     p.needsUpdate = true;
     if (mat.current) {
-      const want = s.room === "theatre" ? 0.22 + s.explode * 0.55 : 0;
+      const want = s.room === "theatre" && !s.reducedMotion ? 0.22 + s.explode * 0.55 : 0;
       mat.current.opacity += (want - mat.current.opacity) * Math.min(1, dt * 3);
     }
   });
@@ -336,7 +336,7 @@ function FloatingSprites() {
   useFrame(({ clock }) => {
     const s = useExperience.getState();
     const t = clock.elapsedTime;
-    const vis = s.room === "theatre" && !s.exploded ? 1 : 0;
+    const vis = s.room === "theatre" && !s.exploded && !s.reducedMotion ? 1 : 0;
     const mobile = size.width < 820;
     refs.current.forEach((m, i) => {
       if (!m) return;

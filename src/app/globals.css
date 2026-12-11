@@ -174,6 +174,9 @@ body {
 
 .vignette { pointer-events: none; position: absolute; inset: 0; background: radial-gradient(110% 80% at 50% 45%, transparent 30%, rgba(8, 9, 7, 0.78) 100%); }
 
+/* Reduced motion: ambient loops stop, user-initiated transitions stay (shorter). */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  .grain, .animate-\[spin_6s_linear_infinite\] { animation: none !important; }
+  .reveal > span { transform: none; }
+  .reveal.in > span { animation: none; }
 }

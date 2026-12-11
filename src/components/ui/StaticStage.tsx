@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useExperience } from "@/lib/store";
 import { chapterFor, PIZZAS } from "@/data/chapters";
 
-/** No-WebGL / reduced-motion stage: the same chapters as still images with cross-fades. */
+/** No-WebGL stage: the same chapters as still images with cross-fades, and a plain note saying why. */
 export default function StaticStage() {
   const chapter = useExperience((s) => s.chapter);
   const room = useExperience((s) => s.room);
@@ -18,6 +18,7 @@ export default function StaticStage() {
           <Image src={src} alt={PIZZAS[chapter].name} fill sizes="80vmin" className="object-contain drop-shadow-[0_30px_40px_rgba(36,33,29,0.45)]" />
         </motion.div>
       </AnimatePresence>
+      <p className="chip absolute bottom-16 left-1/2 -translate-x-1/2 whitespace-nowrap sm:bottom-10">3D is off: this browser has WebGL disabled · showing still images</p>
     </div>
   );
 }

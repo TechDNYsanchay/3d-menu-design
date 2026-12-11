@@ -15,7 +15,8 @@ export default function Opening({ lenis }: { lenis: RefObject<Lenis | null> }) {
   const stage = introDone || reducedMotion ? 3 : timed;
 
   useEffect(() => {
-    if (introDone || reducedMotion) return;
+    if (introDone) return;
+    if (reducedMotion) { finishIntro(); return; }
     const t1 = setTimeout(() => setTimed(1), 500);
     const t2 = setTimeout(() => setTimed(2), 5600);
     const t3 = setTimeout(() => finishIntro(), 7600);

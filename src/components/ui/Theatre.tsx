@@ -207,9 +207,9 @@ function ExplodeDriver() {
     const proxy = { v: st.explode };
     tween.current?.kill();
     if (exploded) {
-      tween.current = gsap.to(proxy, { v: 1, duration: 2.2, ease: "power3.inOut", delay: 0.35, onUpdate: () => useExperience.getState().setExplode(proxy.v) });
+      tween.current = gsap.to(proxy, { v: 1, duration: st.reducedMotion ? 0.7 : 2.2, ease: "power3.inOut", delay: st.reducedMotion ? 0 : 0.35, onUpdate: () => useExperience.getState().setExplode(proxy.v) });
     } else if (st.explode > 0) {
-      tween.current = gsap.to(proxy, { v: 0, duration: 1.8, ease: "power3.inOut", onUpdate: () => useExperience.getState().setExplode(proxy.v) });
+      tween.current = gsap.to(proxy, { v: 0, duration: st.reducedMotion ? 0.6 : 1.8, ease: "power3.inOut", onUpdate: () => useExperience.getState().setExplode(proxy.v) });
     }
     const kill = () => tween.current?.kill();
     const reassemble = () => {

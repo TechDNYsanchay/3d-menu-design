@@ -39,7 +39,7 @@ export default function Experience() {
   useEffect(() => {
     if (!ready) return;
     const s = useExperience.getState();
-    const l = s.reducedMotion ? null : new Lenis({ lerp: 0.09, wheelMultiplier: 0.9, touchMultiplier: 1.2 });
+    const l = new Lenis({ lerp: s.reducedMotion ? 1 : 0.09, wheelMultiplier: 0.9, touchMultiplier: 1.2 });
     lenis.current = l;
     let raf = 0;
     let lastY = window.scrollY, lastT = performance.now();
@@ -100,7 +100,8 @@ export default function Experience() {
     else { l?.start(); document.documentElement.classList.remove("lenis-stopped"); }
   }, [exploded]);
 
-  const immersive = ready && webgl && !reducedMotion;
+  const immersive = ready && webgl;
+  void reducedMotion;
 
   return (
     <>

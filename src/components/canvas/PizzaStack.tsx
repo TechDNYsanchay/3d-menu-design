@@ -54,7 +54,7 @@ export default function PizzaStack({ chapter, role, direction, onLeft }: Props) 
     g.scale.setScalar(sizeRef.current * (0.85 + 0.15 * settle));
     // yaw: free in the exploded view, a gentle ±4° sway with pointer when assembled
     stageInput.yaw += (stageInput.yawTarget - stageInput.yaw) * Math.min(1, d * 5);
-    const sway = s.exploded ? 0 : stageInput.pointer.x * 0.07 + Math.sin(performance.now() / 4000) * 0.03;
+    const sway = s.exploded || s.reducedMotion ? 0 : stageInput.pointer.x * 0.07 + Math.sin(performance.now() / 4000) * 0.03;
     g.rotation.y = stageInput.yaw + sway;
   });
 
