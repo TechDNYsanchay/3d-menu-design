@@ -9,6 +9,8 @@ import Nav from "./ui/Nav";
 import Opening from "./ui/Opening";
 import Theatre from "./ui/Theatre";
 import Finale from "./ui/Finale";
+import Crust from "./ui/Crust";
+import Half from "./ui/Half";
 import Backdrop from "./ui/Backdrop";
 import DevTag from "./ui/DevTag";
 import StaticStage from "./ui/StaticStage";
@@ -25,6 +27,7 @@ export default function Experience() {
   const theatreRef = useRef<HTMLElement>(null);
   const openingRef = useRef<HTMLElement>(null);
   const finaleRef = useRef<HTMLElement>(null);
+  const crustRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     useExperience.getState().setCapabilities(detectCapabilities());
@@ -47,11 +50,12 @@ export default function Experience() {
       const v = ((y - lastY) / Math.max(1, t - lastT)) * 16;
       lastY = y; lastT = t;
       st.setScrollVelocity(Math.max(-60, Math.min(60, v)));
-      const th = theatreRef.current, op = openingRef.current, fi = finaleRef.current;
+      const th = theatreRef.current, op = openingRef.current, fi = finaleRef.current, cr = crustRef.current;
       if (!th || !op || !fi) return;
       const tr = th.getBoundingClientRect();
       const fr = fi.getBoundingClientRect();
-      if (fr.top < vh * 0.45) st.setRoom("finale");
+      const crTop = cr ? cr.getBoundingClientRect().top : fr.top;
+      if (fr.top < vh * 0.45 || crTop < vh * 0.5) st.setRoom("finale");
       else if (tr.top <= vh * 0.5) st.setRoom("theatre");
       else st.setRoom("opening");
       if (tr.top <= vh * 0.5 && !st.introDone) st.finishIntro();
@@ -109,6 +113,11 @@ export default function Experience() {
         </section>
         <section ref={theatreRef} id="theatre" className="relative" style={{ height: `${CHAPTERS.length * 100}svh` }}>
           <Theatre />
+        </section>
+        <section ref={crustRef} id="crust" className="relative bg-ink">
+          <Crust />
+          <div className="hairline mx-auto max-w-[1200px]" />
+          <Half />
         </section>
         <section ref={finaleRef} id="finale" className="relative h-[100svh]">
           <Finale />

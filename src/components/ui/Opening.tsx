@@ -41,8 +41,8 @@ export default function Opening({ lenis }: { lenis: RefObject<Lenis | null> }) {
 
       <div className="max-w-[min(92vw,1100px)]">
         <motion.div initial="hidden" animate={stage >= 2 ? "show" : "hidden"} transition={{ staggerChildren: 0.18 }}>
-          <span className="reveal"><motion.span variants={line} className="display block" style={{ fontSize: "var(--t-hero)" }}>SOBO PATTY</motion.span></span>
-          <span className="reveal"><motion.span variants={line} className="display-italic block text-gold" style={{ fontSize: "var(--t-h2)" }}>{BRAND.tagline}</motion.span></span>
+          <span className="reveal"><motion.span variants={line} className="display block" style={{ fontSize: "var(--t-hero)", textShadow: "0 6px 60px rgba(0,0,0,0.6)" }}>{BRAND.name}</motion.span></span>
+          <span className="reveal mt-3"><motion.span variants={line} className="label block text-[13px] tracking-[0.42em] text-gold">{BRAND.tagline}</motion.span></span>
           <span className="reveal mt-5"><motion.span variants={line} className="block max-w-xl text-base text-porcelain/85 sm:text-lg">{BRAND.strapline}</motion.span></span>
         </motion.div>
 

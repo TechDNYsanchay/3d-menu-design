@@ -1,6 +1,8 @@
 # DESIGN SYSTEM — SoBo Patty, The Art of Pizza
 
-A cosy Italian editorial aesthetic: parchment, walnut, terracotta, olive, candle-warm light, oversized serif type and a little handwriting. Every screen should look art-directed, with the pizza as the subject and everything else as the room it sits in.
+A cosy, cinematic Italian aesthetic, matched to the supplied concept board: a near-black stage, the pizza alone in a pool of warm oven light, cream serif type and gold hairlines, and a little handwriting. Every screen should look art-directed, with the pizza as the subject and everything else as the dark room it sits in.
+
+> **Revision (Phase 3 restyle).** The first prototype used parchment panels on a bright walnut table. It was changed to the concept board's low-key direction: ink backgrounds (`#0C0E0B`), dark glass panels with a gold hairline, porcelain text, chapter number and tagline set in gold small caps, flour dust and an ember backlight in the exploded view. Parchment is now reserved for the receipt.
 
 ## 1. Colour
 
@@ -8,20 +10,21 @@ A cosy Italian editorial aesthetic: parchment, walnut, terracotta, olive, candle
 
 | Token | Hex | Role |
 |---|---|---|
-| `--parchment` | `#F3E9D7` | Default page background, paper panels |
+| `--parchment` | `#F3E9D7` | The receipt only |
 | `--porcelain` | `#FAF5EB` | Lightest surface, plate highlights, text on dark |
 | `--terracotta` | `#B34C35` | Primary accent, CTAs, spice High, Diavola chapter |
 | `--olive` | `#424C35` | Secondary accent, Funghi and garden chapters, veg indicator |
 | `--espresso` | `#2C211B` | Primary text on light, dark chapter backgrounds |
 | `--gold` | `#C8A16A` | Hairlines, labels, chapter numbers, honey moments |
-| `--charcoal` | `#24211D` | Deepest background (opening scene, final bite) |
+| `--charcoal` | `#24211D` | Shadows and panel bases |
+| `--ink` | `#0C0E0B` | Page background and stage |
 
 ### Derived tints (for UI states only)
 
 | Token | Hex | Use |
 |---|---|---|
-| `--ink-soft` | `#5A4A3F` | Secondary text on light |
-| `--ink-faint` | `#8C7B6E` | Captions, chapter indicators |
+| `--ink-soft` | `#D9CFBF` | Secondary text on dark |
+| `--ink-faint` | `#9B9082` | Captions, chapter indicators |
 | `--line` | `rgba(44,33,27,0.14)` | Hairlines on parchment |
 | `--line-dark` | `rgba(250,245,235,0.18)` | Hairlines on espresso |
 | `--terracotta-deep` | `#8E3A28` | CTA hover |

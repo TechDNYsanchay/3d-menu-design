@@ -13,12 +13,11 @@ export default function Theatre() {
   const room = useExperience((s) => s.room);
   const pizza = PIZZAS[chapter];
   const cfg = chapterFor(chapter);
-  const dark = ["diavola-piccante", "funghi-al-tartufo"].includes(pizza.slug);
   const goto = (i: number) => window.dispatchEvent(new CustomEvent("sobo:goto", { detail: Math.max(0, Math.min(CHAPTERS.length - 1, i)) }));
   const visible = room === "theatre";
 
   return (
-    <div className={`sticky top-0 h-[100svh] overflow-hidden ${dark ? "text-porcelain" : "text-espresso"}`} style={{ pointerEvents: "none" }}>
+    <div className="sticky top-0 h-[100svh] overflow-hidden text-porcelain" style={{ pointerEvents: "none" }}>
       <ExplodeDriver />
 
       {/* the name across the stage, behind the pizza */}
@@ -29,11 +28,13 @@ export default function Theatre() {
           animate={{ opacity: visible ? 1 : 0, x: 0 }}
           exit={{ opacity: 0, x: -40 }}
           transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-          className="display pointer-events-none absolute left-0 right-0 top-[9vh] -z-[1] select-none px-4 text-center leading-[0.95] sm:top-[14vh] sm:whitespace-nowrap sm:px-0"
-          style={{ fontSize: "var(--t-hero)", opacity: exploded ? 0.18 : 1, transition: "opacity 600ms", color: "rgba(250,245,235,0.92)", textShadow: "0 2px 24px rgba(36,33,29,0.55)" }}
+          className="pointer-events-none absolute left-0 right-0 top-[8vh] -z-[1] select-none px-4 text-center sm:top-[11vh] sm:px-0"
+          style={{ opacity: exploded ? 0.22 : 1, transition: "opacity 600ms" }}
           aria-hidden
         >
-          {pizza.name}
+          <span className="label block text-[11px] text-gold/90">{pad(chapter + 1)}</span>
+          <span className="display mt-2 block leading-[0.95] sm:whitespace-nowrap" style={{ fontSize: "var(--t-hero)", color: "rgba(250,245,235,0.94)", textShadow: "0 4px 40px rgba(0,0,0,0.6)" }}>{pizza.name}</span>
+          <span className="label mt-3 block text-[11px] tracking-[0.3em] text-gold/80">{pizza.theme}</span>
         </motion.h2>
       </AnimatePresence>
 
@@ -43,14 +44,14 @@ export default function Theatre() {
       {/* panel */}
       <div className={`absolute inset-x-0 bottom-0 flex flex-col justify-end sm:inset-x-auto sm:bottom-10 sm:left-8 sm:w-[min(440px,42vw)] ${visible ? "" : "opacity-0"} transition-opacity duration-700`}>
         <AnimatePresence mode="wait">
-          <motion.div key={`${pizza.slug}-${exploded}`} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }} className={`paper pointer-events-auto overflow-y-auto p-5 text-espresso sm:max-h-none sm:p-7 ${exploded ? "max-h-[38svh]" : "max-h-[56svh]"}`} style={{ pointerEvents: visible ? "auto" : "none" }}>
+          <motion.div key={`${pizza.slug}-${exploded}`} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }} className={`paper pointer-events-auto overflow-y-auto p-5 text-porcelain sm:max-h-none sm:p-7 ${exploded ? "max-h-[38svh]" : "max-h-[56svh]"}`} style={{ pointerEvents: visible ? "auto" : "none" }}>
             {exploded ? <Legend chapter={chapter} /> : <Description chapter={chapter} onExplode={() => useExperience.getState().setExploded(true)} />}
           </motion.div>
         </AnimatePresence>
       </div>
 
       {/* chapter indicator + navigation */}
-      <div className={`absolute bottom-[calc(56svh+10px)] right-4 flex flex-row-reverse items-center gap-3 rounded-full bg-charcoal/60 px-3 py-1 text-porcelain backdrop-blur-sm sm:bottom-10 sm:right-8 sm:flex-col sm:items-end sm:rounded-none sm:bg-transparent sm:px-0 sm:py-0 sm:text-current sm:backdrop-blur-none ${visible && !exploded ? "" : "pointer-events-none opacity-0"} transition-opacity duration-500`} style={{ pointerEvents: visible && !exploded ? "auto" : "none" }}>
+      <div className={`absolute bottom-[calc(56svh+10px)] right-4 flex flex-row-reverse items-center gap-3 rounded-full bg-ink/60 px-3 py-1 text-porcelain backdrop-blur-sm sm:bottom-10 sm:right-8 sm:flex-col sm:items-end sm:rounded-none sm:bg-transparent sm:px-0 sm:py-0 sm:text-current sm:backdrop-blur-none ${visible && !exploded ? "" : "pointer-events-none opacity-0"} transition-opacity duration-500`} style={{ pointerEvents: visible && !exploded ? "auto" : "none" }}>
         <div className="display flex items-baseline gap-2 tabular-nums" style={{ fontSize: "var(--t-h2)" }} aria-live="polite">
           <Roll value={chapter + 1} />
           <span className="text-base opacity-60">/ {pad(CHAPTERS.length)}</span>
@@ -180,7 +181,7 @@ function ExplodeControls() {
   const reset = () => window.dispatchEvent(new Event("sobo:resetview"));
   return (
     <div className="pointer-events-auto absolute inset-x-4 bottom-[calc(38svh+10px)] sm:inset-x-auto sm:bottom-10 sm:right-8 sm:w-[360px]" style={{ pointerEvents: "auto" }}>
-      <div className="paper p-3 text-espresso sm:p-5">
+      <div className="paper p-3 text-porcelain sm:p-5">
         <div className="hidden items-center justify-between label text-[10px] text-ink-faint sm:flex">
           <span>Assembled</span><span>Deconstructed</span>
         </div>

@@ -10,8 +10,10 @@
   --color-espresso: #2c211b;
   --color-gold: #c8a16a;
   --color-charcoal: #24211d;
-  --color-ink-soft: #5a4a3f;
-  --color-ink-faint: #8c7b6e;
+  --color-ink: #0c0e0b;
+  --color-ink-2: #141713;
+  --color-ink-soft: #d9cfbf;
+  --color-ink-faint: #9b9082;
 
   --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   --font-sans: var(--font-manrope), Manrope, system-ui, sans-serif;
@@ -31,8 +33,8 @@
 }
 
 html {
-  background: var(--color-charcoal);
-  color: var(--color-espresso);
+  background: var(--color-ink);
+  color: var(--color-porcelain);
   -webkit-font-smoothing: antialiased;
   scroll-behavior: auto;
 }
@@ -86,15 +88,27 @@ body {
 .ui { font-size: 14px; letter-spacing: 0.04em; line-height: 1.4; }
 .label { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; }
 
-/* Parchment panel */
+/* Dark glass panel: ink with a gold hairline, as on the concept board */
 .paper {
+  background: linear-gradient(180deg, rgba(20, 23, 19, 0.74), rgba(12, 14, 11, 0.82));
+  -webkit-backdrop-filter: blur(16px) saturate(1.1);
+  backdrop-filter: blur(16px) saturate(1.1);
+  border: 1px solid rgba(200, 161, 106, 0.22);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(250, 245, 235, 0.06);
+  border-radius: 2px;
+  color: var(--color-porcelain);
+}
+/* Parchment: the receipt only */
+.parchment {
   background-color: var(--color-parchment);
   background-image: url("/assets/_prototype/batch1-lowres/textures__parchment.webp");
   background-size: 480px;
   background-blend-mode: multiply;
   border: 1px solid var(--line);
-  border-radius: 2px;
+  color: var(--color-espresso);
 }
+.hairline { height: 1px; background: linear-gradient(90deg, transparent, rgba(200, 161, 106, 0.55), transparent); }
+.chip { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; padding: 4px 8px; background: rgba(12, 14, 11, 0.75); color: rgba(250, 245, 235, 0.75); border: 1px solid rgba(250, 245, 235, 0.14); }
 
 /* Text button with drawn underline */
 .textbtn {
@@ -130,10 +144,10 @@ body {
 .cta:focus-visible { outline: 1px solid var(--color-gold); outline-offset: 4px; }
 
 /* Segmented selector */
-.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; position: relative; }
-.seg label { position: relative; z-index: 1; padding: 7px 14px; font-size: 13px; letter-spacing: 0.04em; cursor: pointer; color: var(--color-ink-soft); border-radius: 999px; transition: color 180ms; }
+.seg { display: inline-flex; border: 1px solid rgba(250, 245, 235, 0.16); border-radius: 999px; padding: 3px; position: relative; }
+.seg label { position: relative; z-index: 1; padding: 7px 14px; font-size: 13px; letter-spacing: 0.04em; cursor: pointer; color: var(--color-ink-faint); border-radius: 999px; transition: color 180ms; }
 .seg input { position: absolute; opacity: 0; pointer-events: none; }
-.seg input:checked + label { color: var(--color-espresso); background: var(--color-porcelain); box-shadow: 0 1px 0 rgba(44,33,27,0.08); }
+.seg input:checked + label { color: var(--color-ink); background: var(--color-porcelain); }
 .seg input:focus-visible + label { outline: 1px solid var(--color-gold); outline-offset: 2px; }
 
 /* Deconstruct slider */
@@ -155,10 +169,10 @@ body {
   .cutter-cursor { cursor: url("/cursor-cutter.svg") 16 16, auto; }
 }
 
-.veg { display: inline-grid; place-items: center; width: 12px; height: 12px; border: 1px solid var(--color-olive); }
-.veg::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--color-olive); }
+.veg { display: inline-grid; place-items: center; width: 12px; height: 12px; border: 1px solid #8da06f; }
+.veg::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #8da06f; }
 
-.vignette { pointer-events: none; position: absolute; inset: 0; background: radial-gradient(120% 90% at 30% 20%, transparent 40%, rgba(36, 33, 29, 0.55) 100%); }
+.vignette { pointer-events: none; position: absolute; inset: 0; background: radial-gradient(110% 80% at 50% 45%, transparent 30%, rgba(8, 9, 7, 0.78) 100%); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }

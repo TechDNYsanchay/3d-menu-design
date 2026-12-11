@@ -67,13 +67,13 @@ const basil: Piece[] = [
 ];
 
 const ATMOS: Record<string, Atmosphere> = {
-  "il-giardino": { bg: "#dfe0cd", accent: "#424c35", key: "#fff0cf", label: "Herb garden", table: "#a9a27a" },
-  "quattro-formaggi": { bg: "#efe4cf", accent: "#c8a16a", key: "#ffdfae", label: "Candlelit ivory", table: "#c4a37a" },
-  "zucca-e-timo": { bg: "#e4c8a8", accent: "#b34c35", key: "#ffd2a0", label: "Golden hour", table: "#c89468" },
-  "diavola-piccante": { bg: "#2c211b", accent: "#b34c35", key: "#ff9a5a", label: "Ember light", table: "#6e4030" },
-  "funghi-al-tartufo": { bg: "#363b2c", accent: "#c8a16a", key: "#e7d6b5", label: "From the forest", table: "#6f6a4e" },
-  "burrata-e-pesto": { bg: "#f3eee0", accent: "#424c35", key: "#fff6e3", label: "Bright sun", table: "#c9b394" },
-  "patate-e-rosmarino": { bg: "#eadfca", accent: "#c8a16a", key: "#ffe9c8", label: "Roman kitchen", table: "#bda682" },
+  "il-giardino": { bg: "#0f140f", accent: "#7f9a5c", key: "#ffd9a0", label: "Herb garden", table: "#2a2a1c" },
+  "quattro-formaggi": { bg: "#15120b", accent: "#c8a16a", key: "#ffc978", label: "Candlelit ivory", table: "#2e2415" },
+  "zucca-e-timo": { bg: "#160f09", accent: "#c96a3c", key: "#ffb067", label: "Golden hour", table: "#2f1f12" },
+  "diavola-piccante": { bg: "#160a08", accent: "#d14a2a", key: "#ff6a3c", label: "Ember light", table: "#2c130e" },
+  "funghi-al-tartufo": { bg: "#0f100c", accent: "#b9a071", key: "#e9d2a3", label: "From the forest", table: "#24221a" },
+  "burrata-e-pesto": { bg: "#0e120c", accent: "#8aa16a", key: "#ffe3b0", label: "Bright sun", table: "#262a1c" },
+  "patate-e-rosmarino": { bg: "#14110b", accent: "#c8a16a", key: "#ffd49a", label: "Roman kitchen", table: "#2b2316" },
 };
 
 export const CHAPTERS: ChapterConfig[] = [
@@ -82,7 +82,7 @@ export const CHAPTERS: ChapterConfig[] = [
     hero45: `${A}/pizzas/margherita-classica/hero-45.png`,
     topDown: `${A}/pizzas/margherita-classica/top-down.png`,
     macro: `${A}/pizzas/margherita-classica/macro.webp`,
-    atmosphere: { bg: "#efe3cf", accent: "#b34c35", key: "#ffe3c2", label: "Sunlit kitchen", table: "#c2a27e" },
+    atmosphere: { bg: "#120d0a", accent: "#b34c35", key: "#ffb36b", label: "Oven light", table: "#2e2016" },
     placeholders: ["fior di latte sprites (low-res crop)", "Thin & Crisp base (pending asset)"],
     layers: [
       { id: "base-sourdough", kind: "disc", height: 0, texture: `${A}/ingredients/base-sourdough.png`, diameter: 1.0, enter: { from: "spin", delay: 0, duration: 1.4 }, blurb: "Our one house dough, naturally leavened, stretched by hand and baked until the rim blisters." },
@@ -109,6 +109,7 @@ export const SHARED = {
   interior: `${P}/batch1-lowres/environments__pizzeria-interior-dusk.webp`,
   table: `${P}/batch1-lowres/environments__walnut-table-top.webp`,
   parchment: `${P}/batch1-lowres/textures__parchment.webp`,
+  board: `${P}/board`,
   logo: `${P}/brand/logo-raster.png`,
   placeholders: ["pizzeria interior (low-res crop)", "walnut table (low-res crop)", "parchment (low-res crop)", "logo (raster, SVG pending)"],
 };

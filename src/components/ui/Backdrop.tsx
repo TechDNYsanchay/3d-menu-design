@@ -2,21 +2,18 @@
 import { useExperience } from "@/lib/store";
 import { chapterFor } from "@/data/chapters";
 
-/** The room behind the table: chapter colour, a soft key light and a vignette. Textures arrive with batch 2. */
+/** The room behind the table: near-black with the chapter's warm cast, an oven glow high in the frame and a heavy vignette. */
 export default function Backdrop() {
   const room = useExperience((s) => s.room);
   const chapter = useExperience((s) => s.chapter);
   const atm = chapterFor(chapter).atmosphere;
-  const dark = room !== "theatre";
-  const bg = dark ? "#24211d" : atm.bg;
-  const key = dark ? "#5a3a22" : atm.key;
+  const theatre = room === "theatre";
+  const bg = theatre ? atm.bg : "#0c0e0b";
+  const key = theatre ? atm.key : "#ff8a3c";
   return (
-    <div className="fixed inset-0 -z-10 transition-[background-color] duration-[1200ms]" style={{ backgroundColor: bg, transitionTimingFunction: "var(--ease-in-out-soft)" }} aria-hidden>
-      <div
-        className="absolute inset-0 transition-opacity duration-[1200ms]"
-        style={{ background: `radial-gradient(70% 60% at 28% 18%, ${key}cc 0%, ${key}33 35%, transparent 70%)`, opacity: dark ? 0.35 : 0.8 }}
-      />
-      <div className="absolute inset-0" style={{ background: `radial-gradient(60% 50% at 78% 30%, ${atm.accent}22 0%, transparent 70%)`, opacity: dark ? 0 : 1, transition: "opacity 1200ms" }} />
+    <div className="fixed inset-0 -z-10 transition-[background-color] duration-[1400ms]" style={{ backgroundColor: bg, transitionTimingFunction: "var(--ease-in-out-soft)" }} aria-hidden>
+      <div className="absolute inset-0 transition-opacity duration-[1400ms]" style={{ background: `radial-gradient(55% 45% at 62% 8%, ${key}66 0%, ${key}1a 40%, transparent 72%)`, opacity: theatre ? 0.9 : 0.55 }} />
+      <div className="absolute inset-0" style={{ background: `radial-gradient(50% 40% at 30% 85%, ${atm.accent}26 0%, transparent 70%)`, opacity: theatre ? 1 : 0, transition: "opacity 1400ms" }} />
       <div className="vignette" />
     </div>
   );
