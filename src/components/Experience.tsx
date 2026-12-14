@@ -24,8 +24,8 @@ export default function Experience() {
 
   useEffect(() => {
     useExperience.getState().setReducedMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-    const seen = window.sessionStorage.getItem("sobo-intro") === "1" || window.location.hash.length > 1;
-    if (!seen) window.sessionStorage.setItem("sobo-intro", "1");
+    // The intro plays on every full load; a deep link (#menu, #story...) goes straight to its section.
+    const seen = window.location.hash.length > 1;
     const id = requestAnimationFrame(() => { setIntro(!seen); setReady(true); });
     return () => cancelAnimationFrame(id);
   }, []);

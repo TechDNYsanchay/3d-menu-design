@@ -22,20 +22,29 @@ export default function Intro({ onDone }: { onDone: () => void }) {
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) { const t0 = setTimeout(() => { setStep(3); setCut(1); }, 0); const t = setTimeout(finish, 1200); return () => { clearTimeout(t0); clearTimeout(t); }; }
-    const t1 = setTimeout(() => setStep(1), 550);
-    const t2 = setTimeout(() => {
-      const t0 = performance.now(), dur = 950;
-      const tick = (now: number) => {
-        const k = Math.min(1, (now - t0) / dur);
-        setCut(1 - Math.pow(1 - k, 2.2));
-        if (k < 1) raf.current = requestAnimationFrame(tick); else setStep(2);
-      };
-      raf.current = requestAnimationFrame(tick);
-    }, 650);
-    const t3 = setTimeout(() => setStep(3), 2250);
-    const t4 = setTimeout(finish, 3150);
-    return () => { [t1, t2, t3, t4].forEach(clearTimeout); cancelAnimationFrame(raf.current); };
+    if (reduced) { const t0 = setTimeout(() => { setStep(3); setCut(1); }, 0); const t = setTimeout(finish, 1400); return () => { clearTimeout(t0); clearTimeout(t); }; }
+    // Wait for the logo pieces before the cutter starts, so the cut is never made on an empty screen. At most 2.5 s.
+    const timers: number[] = [];
+    let cancelled = false;
+    const pieces = [SHARED.logo.top, SHARED.logo.bottom, SHARED.logo.blade, SHARED.logo.patty];
+    const loaded = Promise.all(pieces.map((src) => new Promise<void>((res) => { const im = new window.Image(); im.onload = () => res(); im.onerror = () => res(); im.src = src; })));
+    const cap = new Promise<void>((res) => { timers.push(window.setTimeout(res, 2500)); });
+    Promise.race([loaded, cap]).then(() => {
+      if (cancelled) return;
+      timers.push(window.setTimeout(() => setStep(1), 500));
+      timers.push(window.setTimeout(() => {
+        const t0 = performance.now(), dur = 1500;
+        const tick = (now: number) => {
+          const k = Math.min(1, (now - t0) / dur);
+          setCut(1 - Math.pow(1 - k, 2.2));
+          if (k < 1) raf.current = requestAnimationFrame(tick); else setStep(2);
+        };
+        raf.current = requestAnimationFrame(tick);
+      }, 650));
+      timers.push(window.setTimeout(() => setStep(3), 650 + 1500 + 900));
+      timers.push(window.setTimeout(finish, 650 + 1500 + 900 + 1300));
+    });
+    return () => { cancelled = true; timers.forEach(clearTimeout); cancelAnimationFrame(raf.current); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -49,7 +58,7 @@ export default function Intro({ onDone }: { onDone: () => void }) {
     <AnimatePresence>
       {step < 5 && (
         <motion.div key="intro" className="fixed inset-0 z-[80] grid place-items-center bg-paper text-logo" initial={{ y: 0 }} animate={{ y: step === 4 ? "-100%" : 0 }} transition={{ duration: 0.7, ease: EASE }} aria-label="SoBo Patty" role="img" onClick={finish}>
-          <motion.div className="relative w-[min(78vw,900px)]" style={{ aspectRatio: `${LW} / ${LH}` }} initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.6, ease: EASE }}>
+          <motion.div className="relative w-[min(84vw,1000px)]" style={{ aspectRatio: `${LW} / ${LH}` }} initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.6, ease: EASE }}>
             {/* uncut word: lower half raised to meet the upper */}
             <div className={piece} style={joined}>
               <Image src={SHARED.logo.top} alt="" fill sizes="900px" priority className="object-contain" />
@@ -62,13 +71,13 @@ export default function Intro({ onDone }: { onDone: () => void }) {
               <motion.div className={piece} animate={{ y: step >= 1 ? "1.5%" : 0 }} transition={{ duration: 0.5, ease: EASE }}><Image src={SHARED.logo.bottom} alt="" fill sizes="900px" className="object-contain" /></motion.div>
             </div>
             {/* PATTY slides into the cut */}
-            <motion.div className={piece} initial={{ x: "-46%", opacity: 0 }} animate={step >= 2 ? { x: 0, opacity: 1 } : { x: "-46%", opacity: 0 }} transition={{ duration: 0.75, ease: EASE }} style={{ clipPath: `inset(${(CUT_Y * 100 - 8).toFixed(1)}% 0 ${(100 - CUT_Y * 100 - 8).toFixed(1)}% 0)` }}>
+            <motion.div className={piece} initial={{ x: "-46%", opacity: 0 }} animate={step >= 2 ? { x: 0, opacity: 1 } : { x: "-46%", opacity: 0 }} transition={{ duration: 0.9, ease: EASE }} style={{ clipPath: `inset(${(CUT_Y * 100 - 8).toFixed(1)}% 0 ${(100 - CUT_Y * 100 - 8).toFixed(1)}% 0)` }}>
               <Image src={SHARED.logo.patty} alt="" fill sizes="900px" className="object-contain" />
             </motion.div>
             {/* the cutter */}
             <motion.div className="absolute" style={{ left: `${(cutX * 100).toFixed(2)}%`, top: `${(CUT_Y * 100).toFixed(2)}%`, width: "9.5%", aspectRatio: "1" }} initial={{ opacity: 0 }} animate={{ opacity: step >= 1 && step < 2 ? 1 : 0 }} transition={{ duration: 0.25 }}>
               <svg viewBox="0 0 100 100" className="absolute left-[-50%] top-[-50%] h-full w-full overflow-visible" aria-hidden>
-                <g transform={`rotate(${(cut * 1080).toFixed(1)} 50 50)`}>
+                <g transform={`rotate(${(cut * 1440).toFixed(1)} 50 50)`}>
                   <circle cx="50" cy="50" r="44" fill="#d9d4c7" stroke="#2b3e00" strokeWidth="3" />
                   <circle cx="50" cy="50" r="30" fill="none" stroke="#2b3e00" strokeWidth="1.5" opacity="0.5" />
                   <circle cx="50" cy="50" r="5" fill="#2b3e00" />
