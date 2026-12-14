@@ -1,0 +1,111 @@
+"use client";
+import { useCallback, useRef, useState } from "react";
+import Image from "next/image";
+import { motion, AnimatePresence } from "motion/react";
+import { WORLDS, pizzaFor, onTop } from "@/data/chapters";
+import { useExperience } from "@/lib/store";
+import { useProgress } from "@/lib/useProgress";
+import Props from "./Props";
+
+const EASE = [0.22, 1, 0.36, 1] as const;
+const N = WORLDS.length;
+
+/** The menu: one room per pizza, pinned. Scrolling, the arrows or the keyboard move between rooms; each change swaps the colour, the name, the pizza and the props. */
+export default function Pizzas() {
+  const ref = useRef<HTMLElement>(null);
+  const [i, setI] = useState(0);
+  const last = useRef(0);
+  const favourites = useExperience((s) => s.favourites);
+  const toggleFavourite = useExperience((s) => s.toggleFavourite);
+  useProgress(ref, useCallback((p: number) => {
+    const k = Math.min(N - 1, Math.floor(p * N + 0.0001));
+    if (k !== last.current) { last.current = k; setI(k); }
+  }, []));
+  const go = (k: number) => {
+    const el = ref.current; if (!el) return;
+    const vh = window.innerHeight;
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    window.dispatchEvent(new CustomEvent("sobo:scrollpx", { detail: top + ((Math.max(0, Math.min(N - 1, k)) + 0.5) / N) * (el.offsetHeight - vh) }));
+  };
+  const onMove = (e: React.PointerEvent) => { const el = ref.current; if (!el) return; el.style.setProperty("--mx", (e.clientX / window.innerWidth - 0.5).toFixed(3)); el.style.setProperty("--my", (e.clientY / window.innerHeight - 0.5).toFixed(3)); };
+
+  const w = WORLDS[i];
+  const pz = pizzaFor(w.slug);
+  const saved = favourites.includes(w.slug);
+  const letters = w.word.split("");
+
+  return (
+    <section ref={ref} id="menu" data-scene data-room="chapters" data-chapter={i} data-fg={w.fg} className="relative" style={{ height: `${N * 100}svh`, ["--bg" as string]: w.bg }} onPointerMove={onMove} aria-label="The eight pizzas">
+      <motion.div className="sticky top-0 h-[100svh] overflow-hidden" animate={{ backgroundColor: w.bg, color: w.fg }} transition={{ duration: 0.8, ease: EASE }}>
+        <div className="absolute inset-0 opacity-70" style={{ background: "radial-gradient(70% 60% at 50% 100%, rgba(0,0,0,0.35), rgba(0,0,0,0) 70%)" }} aria-hidden />
+        <div className="orbit left-1/2 top-[62svh] h-[120vmin] w-[120vmin] -translate-x-1/2" aria-hidden />
+        <div className="orbit left-1/2 top-[70svh] h-[150vmin] w-[150vmin] -translate-x-1/2" style={{ opacity: 0.12 }} aria-hidden />
+
+        {/* the name across the whole room */}
+        <div className="absolute inset-x-0 top-[104px] z-10 flex flex-col items-center text-center landscape:top-[64px]">
+          <AnimatePresence mode="wait">
+            <motion.p key={`eye-${i}`} className="eyebrow opacity-85" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 0.85, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.35 }}>{pz.theme}.</motion.p>
+          </AnimatePresence>
+          <div className="relative mt-2 w-full overflow-hidden px-2">
+            <AnimatePresence mode="popLayout" initial={false}>
+              <motion.h2 key={`name-${i}`} className="display mx-auto whitespace-nowrap" style={{ fontSize: "var(--t-giant)", color: w.name }} initial={{ x: "-18%", opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: "18%", opacity: 0 }} transition={{ duration: 0.7, ease: EASE }} aria-label={pz.name}>
+                {letters.map((c, k) => (
+                  <span key={k} className="inline-block overflow-hidden align-top">
+                    <motion.span className="inline-block" initial={{ y: "100%" }} animate={{ y: 0 }} transition={{ duration: 0.6, ease: EASE, delay: 0.05 + k * 0.035 }}>{c}</motion.span>
+                  </span>
+                ))}
+              </motion.h2>
+            </AnimatePresence>
+          </div>
+        </div>
+
+        {/* the pizza */}
+        <div className="absolute left-1/2 top-[40svh] z-20 w-[min(100vw,600px)] -translate-x-1/2 landscape:top-[36svh] landscape:w-[min(58vw,900px)]">
+          <AnimatePresence mode="popLayout" initial={false}>
+            <motion.div key={`pz-${i}`} initial={{ rotate: -35, scale: 0.72, y: 140, opacity: 0 }} animate={{ rotate: 0, scale: 1, y: 0, opacity: 1 }} exit={{ rotate: 28, scale: 0.74, y: 140, opacity: 0 }} transition={{ duration: 0.85, ease: EASE }} style={{ filter: "drop-shadow(0 50px 70px rgba(0,0,0,0.55))" }}>
+              <Image src={w.pizza} alt={pz.name} width={w.pizzaSize[0]} height={w.pizzaSize[1]} sizes="(orientation: landscape) 60vw, 96vw" priority={i === 0} className="h-auto w-full" />
+            </motion.div>
+          </AnimatePresence>
+        </div>
+        {w.prototype ? <span className="chip absolute right-5 top-[76px] z-30 whitespace-nowrap sm:right-10 landscape:top-[80px]"><span className="landscape:hidden">Concept crop</span><span className="portrait:hidden">Concept crop · hero photography pending</span></span> : null}
+        <Props items={w.floaters} className="z-30" />
+
+        {/* number, name, description: lower left */}
+        <div className="absolute bottom-[88px] left-5 z-30 max-w-[min(70vw,300px)] sm:left-10 landscape:bottom-[96px]">
+          <AnimatePresence mode="wait">
+            <motion.div key={`txt-${i}`} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.45, ease: EASE }}>
+              <p className="num text-[34px] leading-none"><span>{String(i + 1).padStart(2, "0")}</span><span className="ml-2 text-[13px] opacity-60">/ {String(N).padStart(2, "0")}</span></p>
+              <p className="display-soft mt-3 text-[24px] sm:text-[30px]">{pz.name}</p>
+              <p className="mt-3 text-[13px] leading-5 opacity-85 sm:text-[14px]">{pz.description}</p>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+
+        {/* on top: lower right */}
+        <div className="absolute bottom-[88px] right-5 z-30 hidden text-right sm:right-10 sm:block landscape:bottom-[96px]">
+          <AnimatePresence mode="wait">
+            <motion.div key={`top-${i}`} initial={{ opacity: 0, x: 10 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -8 }} transition={{ duration: 0.4 }}>
+              <p className="eyebrow opacity-60">On top</p>
+              <ul className="mt-3 space-y-1.5">
+                {onTop(w.slug).map((n) => <li key={n} className="flex items-center justify-end gap-2 text-[11px] font-semibold uppercase tracking-[0.2em]"><span>{n}</span><span className="h-1.5 w-1.5 rounded-full" style={{ background: w.accent }} aria-hidden /></li>)}
+              </ul>
+              <p className="eyebrow mt-4 opacity-60">Pure veg · Spice {pz.spice.toLowerCase()}</p>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+
+        {/* controls */}
+        <div className="absolute bottom-6 left-5 z-30 flex items-center gap-3 sm:left-10">
+          <button className="round" onClick={() => go(i - 1)} aria-label="Previous pizza" disabled={i === 0} style={{ opacity: i === 0 ? 0.35 : 1 }}><span aria-hidden>←</span></button>
+          <button className="round" onClick={() => go(i + 1)} aria-label="Next pizza" disabled={i === N - 1} style={{ opacity: i === N - 1 ? 0.35 : 1 }}><span aria-hidden>→</span></button>
+        </div>
+        <div className="absolute bottom-6 right-5 z-30 flex items-center gap-3 sm:right-10">
+          <button className={`pill ${saved ? "solid" : ""}`} onClick={() => toggleFavourite(w.slug)} aria-pressed={saved}>{saved ? "On your receipt" : "Add to receipt"}</button>
+        </div>
+        <div className="absolute bottom-[26px] left-1/2 z-30 hidden -translate-x-1/2 items-center gap-2 sm:flex" aria-hidden>
+          {WORLDS.map((x, k) => <span key={x.slug} className="h-1 rounded-full transition-[width,opacity] duration-300" style={{ width: k === i ? 22 : 6, background: "currentColor", opacity: k === i ? 0.9 : 0.35 }} />)}
+        </div>
+      </motion.div>
+    </section>
+  );
+}

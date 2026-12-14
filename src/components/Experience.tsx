@@ -1,23 +1,31 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Lenis from "lenis";
-import { CHAPTERS } from "@/data/chapters";
+import { WORLDS } from "@/data/chapters";
 import { useExperience, type Room } from "@/lib/store";
+import Intro from "./ui/Intro";
 import Nav from "./ui/Nav";
-import Chapter from "./ui/Chapter";
-import Finale from "./ui/Finale";
-import Crust from "./ui/Crust";
-import Half from "./ui/Half";
+import Hero from "./ui/Hero";
+import Pizzas from "./ui/Pizzas";
+import Strip from "./ui/Strip";
+import Cravings from "./ui/Cravings";
+import Builder from "./ui/Builder";
+import Story from "./ui/Story";
+import Ticker from "./ui/Ticker";
+import Footer from "./ui/Footer";
 import DevTag from "./ui/DevTag";
 
-/** The page: eight chapters, each a pinned photographic stage, then crust, the perfect half and the last bite. */
+/** The page, in the order of the reference: logo intro, hero, the eight rooms, the strip, the slice, the builder, the story, the characters, the end. */
 export default function Experience() {
   const [ready, setReady] = useState(false);
+  const [intro, setIntro] = useState<boolean | null>(null); // null until we know whether it already played this session
   const lenis = useRef<Lenis | null>(null);
 
   useEffect(() => {
     useExperience.getState().setReducedMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-    const id = requestAnimationFrame(() => setReady(true));
+    const seen = window.sessionStorage.getItem("sobo-intro") === "1" || window.location.hash.length > 1;
+    if (!seen) window.sessionStorage.setItem("sobo-intro", "1");
+    const id = requestAnimationFrame(() => { setIntro(!seen); setReady(true); });
     return () => cancelAnimationFrame(id);
   }, []);
 
@@ -36,10 +44,7 @@ export default function Experience() {
       const scenes = Array.from(document.querySelectorAll<HTMLElement>("[data-scene]"));
       const hit = scenes.find((el) => { const r = el.getBoundingClientRect(); return r.top <= mid && r.bottom > mid; }) ?? scenes[0];
       if (!hit) return;
-      const chapter = Number(hit.dataset.chapter ?? st.chapter);
-      let room = (hit.dataset.room ?? "chapters") as Room;
-      if (room === "chapters" && chapter === 0 && window.scrollY < window.innerHeight * 0.6) room = "opening";
-      st.setScene({ room, chapter, fg: hit.dataset.fg ?? "#16120f" });
+      st.setScene({ room: (hit.dataset.room ?? "after") as Room, chapter: Number(hit.dataset.chapter ?? st.chapter), fg: hit.dataset.fg ?? "#fbf3ea" });
     };
     const loop = (time: number) => { l?.raf(time); raf = requestAnimationFrame(loop); };
     raf = requestAnimationFrame(loop);
@@ -47,49 +52,59 @@ export default function Experience() {
     onScroll();
     const goto = (e: Event) => {
       const i = (e as CustomEvent<number>).detail;
-      const el = document.querySelector<HTMLElement>(`[data-scene][data-chapter="${i}"]`); if (!el) return;
+      const el = document.getElementById("menu"); if (!el) return;
       const vh = window.innerHeight;
       const top = el.getBoundingClientRect().top + window.scrollY;
-      scrollTo(top + Number(el.dataset.heroAt ?? 0) * (el.offsetHeight - vh), 1.3);
+      scrollTo(top + ((Math.max(0, Math.min(WORLDS.length - 1, i)) + 0.5) / WORLDS.length) * (el.offsetHeight - vh), 1.3);
     };
+    const px = (e: Event) => scrollTo((e as CustomEvent<number>).detail, 1.1);
     const to = (e: Event) => {
       const id = (e as CustomEvent<string>).detail;
-      if (id === "pizzeria") { scrollTo(0, 1.2); return; }
+      if (id === "top") { scrollTo(0, 1.2); return; }
+      if (id === "menu") { goto(new CustomEvent("sobo:goto", { detail: 0 })); return; }
       const el = document.getElementById(id); if (el) scrollTo(el, 1.4);
     };
     const key = (e: KeyboardEvent) => {
       const st = useExperience.getState();
       if (st.room !== "chapters" || e.target instanceof HTMLInputElement) return;
-      if (e.key === "ArrowRight") window.dispatchEvent(new CustomEvent("sobo:goto", { detail: Math.min(CHAPTERS.length - 1, st.chapter + 1) }));
-      if (e.key === "ArrowLeft") window.dispatchEvent(new CustomEvent("sobo:goto", { detail: Math.max(0, st.chapter - 1) }));
+      if (e.key === "ArrowRight") goto(new CustomEvent("sobo:goto", { detail: st.chapter + 1 }));
+      if (e.key === "ArrowLeft") goto(new CustomEvent("sobo:goto", { detail: st.chapter - 1 }));
     };
     window.addEventListener("sobo:goto", goto);
+    window.addEventListener("sobo:scrollpx", px);
     window.addEventListener("sobo:scrollto", to);
     window.addEventListener("keydown", key);
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("sobo:goto", goto);
+      window.removeEventListener("sobo:scrollpx", px);
       window.removeEventListener("sobo:scrollto", to);
       window.removeEventListener("keydown", key);
       l?.destroy();
     };
   }, [ready]);
 
+  // the intro owns the scroll while it plays
+  useEffect(() => {
+    const l = lenis.current;
+    if (intro) { l?.stop(); document.documentElement.classList.add("lenis-stopped"); }
+    else { l?.start(); document.documentElement.classList.remove("lenis-stopped"); }
+  }, [intro, ready]);
+
   return (
     <>
+      {intro === null ? <div className="fixed inset-0 z-[80] bg-paper" aria-hidden /> : intro ? <Intro onDone={() => setIntro(false)} /> : null}
       <Nav />
       <main className="relative">
-        {CHAPTERS.map((c, i) => <Chapter key={c.slug} cfg={c} index={i} />)}
-        <section id="crust" data-scene data-room="after" data-fg="#16120f" className="relative bg-paper">
-          <Crust />
-        </section>
-        <section id="half" data-scene data-room="after" data-fg="#fbf3ea" className="relative bg-basil">
-          <Half />
-        </section>
-        <section id="finale" data-scene data-room="after" data-fg="#fbf3ea" className="relative h-[100svh]">
-          <Finale />
-        </section>
+        <Hero started={intro === false} />
+        <Pizzas />
+        <Strip />
+        <Cravings />
+        <Builder />
+        <Story />
+        <Ticker />
+        <Footer />
       </main>
       <DevTag />
     </>
