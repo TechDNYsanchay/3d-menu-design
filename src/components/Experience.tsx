@@ -24,9 +24,8 @@ export default function Experience() {
 
   useEffect(() => {
     useExperience.getState().setReducedMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-    // The intro plays on every full load; a deep link (#menu, #story...) goes straight to its section.
-    const seen = window.location.hash.length > 1;
-    const id = requestAnimationFrame(() => { setIntro(!seen); setReady(true); });
+    // The intro plays on every full load, deep link or not; a hash (#menu, #story...) is followed once it has finished.
+    const id = requestAnimationFrame(() => { setIntro(true); setReady(true); });
     return () => cancelAnimationFrame(id);
   }, []);
 
@@ -95,7 +94,7 @@ export default function Experience() {
 
   return (
     <>
-      {intro === null ? <div className="fixed inset-0 z-[80] bg-paper" aria-hidden /> : intro ? <Intro onDone={() => setIntro(false)} /> : null}
+      {intro === null ? <div className="fixed inset-0 z-[80] bg-paper" aria-hidden /> : intro ? <Intro onDone={() => { setIntro(false); const h = window.location.hash.slice(1); if (h) window.dispatchEvent(new CustomEvent("sobo:scrollto", { detail: h })); }} /> : null}
       <div className="grain" aria-hidden />
       <Nav />
       <main className="relative">
