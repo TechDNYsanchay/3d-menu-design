@@ -54,7 +54,6 @@ const base = {
   "margherita-classica": { word: "Margherita", bg: "#e63a2b", fg: "#fff3ec", name: "#ffd6cb", accent: "#ffd6cb", label: "Tomato red", setName: "Noon in Naples" },
   "il-giardino": { word: "Giardino", bg: "#2f8f4e", fg: "#f1fae9", name: "#d7f0c4", accent: "#f6e27a", label: "Garden green", setName: "Market garden" },
   "quattro-formaggi": { word: "Formaggi", bg: "#efc45c", fg: "#1c1408", name: "#b8690f", accent: "#b8690f", label: "Honey gold", setName: "The cheese room" },
-  "funghi-al-tartufo": { src: `${A}/pizzas/funghi-al-tartufo/hero.png`, size: [1192, 1004] },
   "zucca-e-timo": { word: "Zucca", bg: "#ec7a24", fg: "#fff4e8", name: "#ffe1c4", accent: "#ffe1c4", label: "Pumpkin orange", setName: "Harvest table" },
   "diavola-piccante": { word: "Diavola", bg: "#1a0f0e", fg: "#ffe9e4", name: "#f3b9ad", accent: "#e63a2b", label: "Chilli red on black", setName: "The fire" },
   "funghi-al-tartufo": { word: "Tartufo", bg: "#2b3a26", fg: "#f0f2e6", name: "#d4dcbd", accent: "#c9b36a", label: "Deep forest", setName: "Forest floor" },
