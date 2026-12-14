@@ -5,6 +5,7 @@ import { motion } from "motion/react";
 import { BRAND, WORLDS } from "@/data/chapters";
 import { useProgress } from "@/lib/useProgress";
 import Props from "./Props";
+import Steam from "./Steam";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const w = WORLDS[0];
@@ -27,6 +28,7 @@ export default function Hero({ started }: { started: boolean }) {
         <div className="vignette" aria-hidden />
         <div className="ring absolute left-1/2 top-[38svh] -translate-x-1/2" style={{ width: "min(112vw, 1260px)", height: "min(112vw, 1260px)", marginTop: "calc(min(96vw, 1080px) * 0.33 - min(112vw, 1260px) / 2)", opacity: 0.22 }} aria-hidden />
         <div className="ring absolute left-1/2 top-[38svh] -translate-x-1/2" style={{ width: "min(146vw, 1640px)", height: "min(146vw, 1640px)", marginTop: "calc(min(96vw, 1080px) * 0.33 - min(146vw, 1640px) / 2)", opacity: 0.12 }} aria-hidden />
+        <Steam className="z-[15]" origin={[50, 58]} originPortrait={[50, 50]} spread={42} intensity={1.4} embers />
         <Props items={w.floaters} />
         <div ref={title} className="absolute inset-x-0 top-[20svh] z-10 flex flex-col items-center text-center landscape:top-[16svh]">
           <motion.p className="eyebrow opacity-80" initial={{ opacity: 0, y: 8 }} animate={started ? { opacity: 0.8, y: 0 } : {}} transition={{ duration: 0.6, ease: EASE, delay: 0.1 }}>{BRAND.tagline} · {BRAND.location}</motion.p>

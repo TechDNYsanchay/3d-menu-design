@@ -6,6 +6,7 @@ import { WORLDS, pizzaFor, onTop } from "@/data/chapters";
 import { useExperience } from "@/lib/store";
 import { useProgress } from "@/lib/useProgress";
 import Props from "./Props";
+import Steam from "./Steam";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const N = WORLDS.length;
@@ -30,6 +31,7 @@ export default function Pizzas() {
   const onMove = (e: React.PointerEvent) => { const el = ref.current; if (!el) return; el.style.setProperty("--mx", (e.clientX / window.innerWidth - 0.5).toFixed(3)); el.style.setProperty("--my", (e.clientY / window.innerHeight - 0.5).toFixed(3)); };
 
   const w = WORLDS[i];
+  const dark = parseInt(w.bg.slice(1, 3), 16) * 0.3 + parseInt(w.bg.slice(3, 5), 16) * 0.59 + parseInt(w.bg.slice(5, 7), 16) * 0.11 < 80; // near-black rooms get an ember glow, not a white one
   const pz = pizzaFor(w.slug);
   const saved = favourites.includes(w.slug);
   const letters = w.word.split("");
@@ -38,10 +40,11 @@ export default function Pizzas() {
     <section ref={ref} id="menu" data-scene data-room="chapters" data-chapter={i} data-fg={w.fg} className="relative" style={{ height: `${N * 100}svh`, ["--bg" as string]: w.bg }} onPointerMove={onMove} aria-label="The eight pizzas">
       <motion.div className="room sticky top-0 h-[100svh] overflow-hidden" animate={{ backgroundColor: w.bg, color: w.fg }} transition={{ duration: 0.8, ease: EASE }}>
         {/* the light behind the pizza, the darkening at the edges, the rings */}
-        <div className="room-centre glow" style={{ width: "calc(var(--pw) * 1.7)", height: "calc(var(--pw) * 1.7)" }} aria-hidden />
+        <div className="room-centre glow" style={{ width: "calc(var(--pw) * 1.7)", height: "calc(var(--pw) * 1.7)", background: dark ? "radial-gradient(closest-side, rgba(255, 128, 56, 0.26), rgba(255, 90, 40, 0.09) 46%, rgba(255, 90, 40, 0) 74%)" : undefined }} aria-hidden />
         <div className="vignette" aria-hidden />
+        <div className="scrim-room" aria-hidden />
         <div className="room-centre ring" style={{ width: "calc(var(--pw) * 1.18)", height: "calc(var(--pw) * 1.18)", opacity: 0.3 }} aria-hidden />
-        <div className="room-centre ring" style={{ width: "calc(var(--pw) * 1.52)", height: "calc(var(--pw) * 1.52)", opacity: 0.18 }} aria-hidden />
+        <div className="room-centre ring turn" style={{ width: "calc(var(--pw) * 1.52)", height: "calc(var(--pw) * 1.52)", opacity: 0.22 }} aria-hidden />
         <div className="room-centre ring" style={{ width: "calc(var(--pw) * 1.96)", height: "calc(var(--pw) * 1.96)", opacity: 0.1 }} aria-hidden />
 
         {/* the name across the whole room */}
@@ -79,6 +82,7 @@ export default function Pizzas() {
           </AnimatePresence>
         </div>
         {w.prototype ? <span className="chip absolute right-5 top-[76px] z-30 whitespace-nowrap sm:right-10 landscape:top-[80px]"><span className="landscape:hidden">Concept crop</span><span className="portrait:hidden">Concept crop · hero photography pending</span></span> : null}
+        <Steam key={`steam-${w.slug}`} className={dark ? "z-[25] opacity-60" : "z-[25]"} origin={[55, 52]} originPortrait={[50, 44]} spread={30} intensity={w.slug === "diavola-piccante" ? 1.1 : 0.85} embers={w.slug === "diavola-piccante"} light={w.light} />
         <Props items={w.floaters} className="z-30" />
 
         {/* number, name, description: lower left */}

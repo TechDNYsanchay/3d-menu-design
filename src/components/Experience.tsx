@@ -96,6 +96,7 @@ export default function Experience() {
   return (
     <>
       {intro === null ? <div className="fixed inset-0 z-[80] bg-paper" aria-hidden /> : intro ? <Intro onDone={() => setIntro(false)} /> : null}
+      <div className="grain" aria-hidden />
       <Nav />
       <main className="relative">
         <Hero started={intro === false} />

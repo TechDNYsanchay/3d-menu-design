@@ -2,6 +2,7 @@
 import { useRef } from "react";
 import { BRAND, WORLDS, pizzaFor, END_PROPS } from "@/data/chapters";
 import Props from "./Props";
+import Steam from "./Steam";
 import { useProgress } from "@/lib/useProgress";
 
 /** The end of the road: the ingredients drifting around the last line, and the quiet footer. */
@@ -16,6 +17,7 @@ export default function Footer() {
         <div className="absolute inset-0" style={{ background: "radial-gradient(50% 40% at 50% 60%, rgba(230,58,43,0.3), rgba(19,15,13,0) 70%)" }} aria-hidden />
         <div className="dust" aria-hidden />
         <div className="vignette" aria-hidden />
+        <Steam className="z-[1]" origin={[50, 70]} spread={50} intensity={1.1} embers />
         <Props items={END_PROPS.map((f) => ({ ...f, w: Math.round(f.w * 1.5) }))} className="z-0" />
         <h2 className="display relative z-10" style={{ fontSize: "var(--t-brand)", textShadow: "0 30px 60px rgba(0,0,0,0.6)" }}>{BRAND.closingLine}</h2>
         <p className="relative z-10 mt-5 max-w-[26rem] text-[14px] leading-6 opacity-85">{BRAND.strapline} {BRAND.concept}.</p>

@@ -21,6 +21,7 @@ export interface World {
   pizza: string; // keyed pizza image, 3/4 view
   pizzaSize: [number, number];
   prototype: boolean; // true while the image is the concept crop, not final photography
+  light: boolean; // steam reads white on this field (dark rooms) or as a darker haze (light rooms)
   floaters: Floater[];
 }
 export interface BuildStage { src: string; square: string; title: string; caption: string }
@@ -61,14 +62,14 @@ const propsFor = (slug: string): Floater[] => (PROPS[slug] ?? []).map((k, i) => 
 export const END_PROPS: Floater[] = (["basil", "tomato", "chilli", "mushroom", "rosemary", "olive", "parmesan"] as Sprite[]).map((k, i) => { const [x, y, w, rot, depth, dur] = SLOTS[i]; return sprite(k, w, x, y, depth, rot, dur); });
 
 const base = {
-  "margherita-classica": { word: "Margherita", bg: "#e63a2b", fg: "#fff3ec", name: "#ffd6cb", accent: "#ffd6cb", label: "Tomato red", setName: "Noon in Naples" },
-  "il-giardino": { word: "Giardino", bg: "#2f8f4e", fg: "#f1fae9", name: "#d7f0c4", accent: "#f6e27a", label: "Garden green", setName: "Market garden" },
-  "quattro-formaggi": { word: "Formaggi", bg: "#efc45c", fg: "#1c1408", name: "#b8690f", accent: "#b8690f", label: "Honey gold", setName: "The cheese room" },
-  "zucca-e-timo": { word: "Zucca", bg: "#ec7a24", fg: "#fff4e8", name: "#ffe1c4", accent: "#ffe1c4", label: "Pumpkin orange", setName: "Harvest table" },
-  "diavola-piccante": { word: "Diavola", bg: "#1a0f0e", fg: "#ffe9e4", name: "#f3b9ad", accent: "#e63a2b", label: "Chilli red on black", setName: "The fire" },
-  "funghi-al-tartufo": { word: "Tartufo", bg: "#2b3a26", fg: "#f0f2e6", name: "#d4dcbd", accent: "#c9b36a", label: "Deep forest", setName: "Forest floor" },
-  "burrata-e-pesto": { word: "Burrata", bg: "#f3d9d2", fg: "#1c1412", name: "#2f8f4e", accent: "#2f8f4e", label: "Blush and pesto green", setName: "The showpiece" },
-  "patate-e-rosmarino": { word: "Patate", bg: "#c3562e", fg: "#fff1e6", name: "#ffe0c6", accent: "#ffe0c6", label: "Terracotta", setName: "Roman evening" },
+  "margherita-classica": { word: "Margherita", bg: "#e63a2b", fg: "#fff3ec", name: "#fff1e8", accent: "#ffd6cb", light: true, label: "Tomato red", setName: "Noon in Naples" },
+  "il-giardino": { word: "Giardino", bg: "#2f8f4e", fg: "#f1fae9", name: "#eefbe0", accent: "#f6e27a", light: true, label: "Garden green", setName: "Market garden" },
+  "quattro-formaggi": { word: "Formaggi", bg: "#efc45c", fg: "#1c1408", name: "#8f4a06", accent: "#8f4a06", light: false, label: "Honey gold", setName: "The cheese room" },
+  "zucca-e-timo": { word: "Zucca", bg: "#ec7a24", fg: "#fff4e8", name: "#fff3e4", accent: "#ffe1c4", light: true, label: "Pumpkin orange", setName: "Harvest table" },
+  "diavola-piccante": { word: "Diavola", bg: "#1a0f0e", fg: "#ffe9e4", name: "#e63a2b", accent: "#e63a2b", light: true, label: "Chilli red on black", setName: "The fire" },
+  "funghi-al-tartufo": { word: "Tartufo", bg: "#2b3a26", fg: "#f0f2e6", name: "#eef2dd", accent: "#c9b36a", light: true, label: "Deep forest", setName: "Forest floor" },
+  "burrata-e-pesto": { word: "Burrata", bg: "#f3d9d2", fg: "#1c1412", name: "#24783f", accent: "#2f8f4e", light: false, label: "Blush and pesto green", setName: "The showpiece" },
+  "patate-e-rosmarino": { word: "Patate", bg: "#c3562e", fg: "#fff1e6", name: "#ffeadb", accent: "#ffe0c6", light: true, label: "Terracotta", setName: "Roman evening" },
 } as const;
 
 /** Final keyed heroes, as they are photographed. Everything else falls back to the labelled concept crop. */

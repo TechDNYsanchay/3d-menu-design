@@ -3,6 +3,7 @@ import { useRef } from "react";
 import Image from "next/image";
 import { SHARED } from "@/data/chapters";
 import { useProgress, span } from "@/lib/useProgress";
+import Steam from "./Steam";
 
 // the wedge, in % of the pizza box, around the centre at (50, 50)
 const A = [198.5, 29.1], B = [171.4, 138.2];
@@ -29,6 +30,7 @@ export default function Cravings() {
       <div className="sticky top-0 grid h-[100svh] grid-cols-1 items-center overflow-hidden px-5 sm:px-10 landscape:grid-cols-[1fr_1.1fr]">
         <div className="absolute inset-0" style={{ background: "radial-gradient(45% 45% at 68% 55%, rgba(230,58,43,0.28), rgba(19,15,13,0) 70%)" }} aria-hidden />
         <div className="dust" aria-hidden />
+        <Steam className="z-[5]" origin={[68, 50]} originPortrait={[50, 68]} spread={30} intensity={0.8} />
         <div className="relative z-10 pt-[84px] landscape:pt-0">
           <p className="eyebrow opacity-70">The experience</p>
           <h2 className="display mt-3 text-lime" style={{ fontSize: "var(--t-h1)" }}>This is what<br />cravings<br />look like.</h2>
