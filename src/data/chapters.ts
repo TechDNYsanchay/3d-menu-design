@@ -68,6 +68,8 @@ const HEROES: Record<string, { src: string; size: [number, number] }> = {
   "quattro-formaggi": { src: `${A}/pizzas/quattro-formaggi/hero.png`, size: [1199, 1003] },
   "funghi-al-tartufo": { src: `${A}/pizzas/funghi-al-tartufo/hero.png`, size: [1192, 1004] },
   "zucca-e-timo": { src: `${A}/pizzas/zucca-e-timo/hero.png`, size: [1199, 1001] },
+  "burrata-e-pesto": { src: `${A}/pizzas/burrata-e-pesto/hero.png`, size: [1193, 999] },
+  "patate-e-rosmarino": { src: `${A}/pizzas/patate-e-rosmarino/hero.png`, size: [1197, 1003] },
 };
 
 export const WORLDS: World[] = PIZZAS.map((p) => {
@@ -105,7 +107,7 @@ export const SHARED = {
     size: [1774, 887] as [number, number],
     green: "#2b3e00",
   },
-  placeholders: ["three pizzas are keyed concept crops upscaled from 443px until their hero photography lands", "the slice pull is a wedge cut from the top-down photograph with drawn cheese strings, until the slice-lift film", "the build stages are round crops of the board photographs", "logo pieces are cut from the supplied raster, SVG pending"],
+  placeholders: ["Diavola Piccante is a keyed concept crop upscaled from 443px until its hero photography lands", "the slice pull is a wedge cut from the top-down photograph with drawn cheese strings, until the slice-lift film", "the build stages are round crops of the board photographs", "logo pieces are cut from the supplied raster, SVG pending"],
 };
 
 export const worldFor = (i: number) => WORLDS[Math.max(0, Math.min(WORLDS.length - 1, i))];
