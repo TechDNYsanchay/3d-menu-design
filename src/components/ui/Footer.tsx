@@ -20,6 +20,7 @@ export default function Footer() {
       <div ref={field} className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-5 py-28 text-center">
         <div className="absolute inset-0" style={{ background: "radial-gradient(50% 40% at 50% 60%, rgba(230,58,43,0.3), rgba(19,15,13,0) 70%)" }} aria-hidden />
         <div className="dust" aria-hidden />
+        <div className="vignette" aria-hidden />
         {WORLDS.map((w, k) => {
           const s = SPOTS[k];
           return (

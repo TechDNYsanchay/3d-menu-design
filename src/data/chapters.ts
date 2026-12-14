@@ -34,19 +34,15 @@ const D = "/assets/_derived/ingredients";
 const MC = `${A}/pizzas/margherita-classica`;
 
 const basil = (x: number, y: number, w: number, rot: number, depth: number, dur: number, i = 1): Floater => ({ src: `${D}/basil/0${i}.png`, w, x, y, depth, rot, dur });
-const fior = (x: number, y: number, w: number, rot: number, depth: number, dur: number, i = 2): Floater => ({ src: `${D}/fior-di-latte/0${i}.png`, w, x, y, depth, rot, dur });
 
 const proto = (slug: string) => `${P}/pizzas/${slug}/hero-keyed-900.png`;
 
-/** Only props the workbook puts on that pizza drift around it. */
-const WITH_BASIL = new Set(["margherita-classica"]);
-const WITH_FIOR = new Set(["margherita-classica"]);
-const MOZZ = new Set(["il-giardino", "quattro-formaggi", "zucca-e-timo", "diavola-piccante", "funghi-al-tartufo", "burrata-e-pesto", "patate-e-rosmarino"]);
+/** Only props the workbook puts on that pizza drift around it. Basil is the one clean cut-out so far; the rest wait for the ingredient sheet. */
+const WITH_BASIL = new Set(["margherita-classica", "burrata-e-pesto"]);
 
 const propsFor = (slug: string): Floater[] => {
   const f: Floater[] = [];
-  if (WITH_BASIL.has(slug)) f.push(basil(8, 30, 120, -20, 1.4, 7, 1), basil(84, 24, 96, 30, 2, 9, 3), basil(72, 72, 80, 60, 1.1, 8, 6), basil(22, 68, 70, 110, 1.7, 10, 4));
-  if (WITH_FIOR.has(slug) || MOZZ.has(slug)) f.push(fior(28, 20, 54, 10, 1.9, 8, 2), fior(80, 56, 46, -25, 1.3, 11, 5), fior(14, 56, 40, 40, 2.2, 9, 7));
+  if (WITH_BASIL.has(slug)) f.push(basil(5, 26, 170, -24, 1.4, 7, 1), basil(84, 18, 130, 28, 2, 9, 3), basil(76, 70, 110, 62, 1.1, 8, 6), basil(18, 64, 96, 112, 1.7, 10, 4), basil(50, 12, 70, -40, 2.4, 11, 7));
   return f;
 };
 
@@ -64,12 +60,12 @@ const base = {
 /** Final keyed heroes, as they are photographed. Everything else falls back to the labelled concept crop. */
 const HEROES: Record<string, { src: string; size: [number, number] }> = {
   "margherita-classica": { src: `${MC}/hero-45.png`, size: [1536, 1024] },
-  "il-giardino": { src: `${A}/pizzas/il-giardino/hero.png`, size: [1200, 1002] },
-  "quattro-formaggi": { src: `${A}/pizzas/quattro-formaggi/hero.png`, size: [1199, 1003] },
-  "funghi-al-tartufo": { src: `${A}/pizzas/funghi-al-tartufo/hero.png`, size: [1192, 1004] },
-  "zucca-e-timo": { src: `${A}/pizzas/zucca-e-timo/hero.png`, size: [1199, 1001] },
-  "burrata-e-pesto": { src: `${A}/pizzas/burrata-e-pesto/hero.png`, size: [1193, 999] },
-  "patate-e-rosmarino": { src: `${A}/pizzas/patate-e-rosmarino/hero.png`, size: [1197, 1003] },
+  "il-giardino": { src: `${A}/pizzas/il-giardino/hero.png`, size: [1198, 952] },
+  "quattro-formaggi": { src: `${A}/pizzas/quattro-formaggi/hero.png`, size: [1195, 955] },
+  "funghi-al-tartufo": { src: `${A}/pizzas/funghi-al-tartufo/hero.png`, size: [1189, 960] },
+  "zucca-e-timo": { src: `${A}/pizzas/zucca-e-timo/hero.png`, size: [1195, 958] },
+  "burrata-e-pesto": { src: `${A}/pizzas/burrata-e-pesto/hero.png`, size: [1190, 954] },
+  "patate-e-rosmarino": { src: `${A}/pizzas/patate-e-rosmarino/hero.png`, size: [1194, 959] },
 };
 
 export const WORLDS: World[] = PIZZAS.map((p) => {
@@ -107,7 +103,7 @@ export const SHARED = {
     size: [1774, 887] as [number, number],
     green: "#2b3e00",
   },
-  placeholders: ["Diavola Piccante is a keyed concept crop upscaled from 443px until its hero photography lands", "the slice pull is a wedge cut from the top-down photograph with drawn cheese strings, until the slice-lift film", "the build stages are round crops of the board photographs", "logo pieces are cut from the supplied raster, SVG pending"],
+  placeholders: ["Diavola Piccante is a keyed concept crop upscaled from 443px until its hero photography lands", "floating ingredient cut-outs are basil only until the ingredient sheet is supplied", "the slice pull is a wedge cut from the top-down photograph with drawn cheese strings, until the slice-lift film", "the build stages are round crops of the board photographs", "logo pieces are cut from the supplied raster, SVG pending"],
 };
 
 export const worldFor = (i: number) => WORLDS[Math.max(0, Math.min(WORLDS.length - 1, i))];

@@ -39,7 +39,8 @@ export default function Cravings() {
           </div>
         </div>
         <div className="relative z-10 mx-auto aspect-square w-[min(88vw,70svh)] landscape:w-[min(44vw,78svh)]">
-          <div ref={whole} className="absolute inset-0" style={{ clipPath: REST, filter: "drop-shadow(0 40px 60px rgba(0,0,0,0.6))" }}>
+          <div className="absolute inset-[7%] rounded-full" style={{ background: "#0d0908", boxShadow: "0 50px 80px rgba(0,0,0,0.6)" }} aria-hidden />
+          <div ref={whole} className="absolute inset-0" style={{ clipPath: REST }}>
             <Image src={SHARED.topDown} alt="Margherita Classica from above" fill sizes="(orientation: landscape) 44vw, 88vw" className="object-contain" />
           </div>
           <svg ref={strings} className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" viewBox="0 0 100 100" style={{ opacity: 0, ["--t" as string]: 0 }} aria-hidden>

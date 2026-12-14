@@ -26,16 +26,16 @@ export default function Story() {
         <div className="pt-[84px] landscape:pt-0">
           <p className="eyebrow text-ink-faint">Our story</p>
           <h2 className="display mt-3 text-tomato" style={{ fontSize: "var(--t-h2)" }}>Good pizza takes good things.</h2>
-          <p className="num mt-7 text-[13px] text-ink-faint">{String(i + 1).padStart(2, "0")} / {String(N).padStart(2, "0")}</p>
-          <div className="relative mt-2 min-h-[2.2em]" style={{ fontSize: "var(--t-h1)" }}>
+          <p className="num mt-6 text-[13px] text-ink-faint">{String(i + 1).padStart(2, "0")} / {String(N).padStart(2, "0")}</p>
+          <div className="relative mt-2 min-h-[1.85em]" style={{ fontSize: "clamp(40px, 5.6vw, 88px)" }}>
             <AnimatePresence mode="wait">
               <motion.h3 key={i} className="display" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -18 }} transition={{ duration: 0.4, ease: EASE }}>{s.title}</motion.h3>
             </AnimatePresence>
           </div>
           <AnimatePresence mode="wait">
-            <motion.p key={`c-${i}`} className="mt-5 max-w-[26rem] text-[14px] leading-6 text-ink-soft" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>{s.caption}</motion.p>
+            <motion.p key={`c-${i}`} className="mt-4 max-w-[26rem] text-[14px] leading-6 text-ink-soft" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>{s.caption}</motion.p>
           </AnimatePresence>
-          <div className="mt-10 flex gap-2" aria-hidden>
+          <div className="mt-8 flex gap-2" aria-hidden>
             {BUILD.map((_, k) => <span key={k} className="h-[2px] w-9 rounded-full transition-colors duration-300" style={{ background: k <= i ? "#e63a2b" : "rgba(22,18,15,0.18)" }} />)}
           </div>
         </div>

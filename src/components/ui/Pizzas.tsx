@@ -10,7 +10,7 @@ import Props from "./Props";
 const EASE = [0.22, 1, 0.36, 1] as const;
 const N = WORLDS.length;
 
-/** The menu: one room per pizza, pinned. Scrolling, the arrows or the keyboard move between rooms; each change swaps the colour, the name, the pizza and the props. */
+/** The menu: one room per pizza, pinned. Scrolling, the arrows, the thumbnails or the keyboard move between rooms; each change swaps the colour, the name, the pizza and the props. */
 export default function Pizzas() {
   const ref = useRef<HTMLElement>(null);
   const [i, setI] = useState(0);
@@ -36,10 +36,13 @@ export default function Pizzas() {
 
   return (
     <section ref={ref} id="menu" data-scene data-room="chapters" data-chapter={i} data-fg={w.fg} className="relative" style={{ height: `${N * 100}svh`, ["--bg" as string]: w.bg }} onPointerMove={onMove} aria-label="The eight pizzas">
-      <motion.div className="sticky top-0 h-[100svh] overflow-hidden" animate={{ backgroundColor: w.bg, color: w.fg }} transition={{ duration: 0.8, ease: EASE }}>
-        <div className="absolute inset-0 opacity-70" style={{ background: "radial-gradient(70% 60% at 50% 100%, rgba(0,0,0,0.35), rgba(0,0,0,0) 70%)" }} aria-hidden />
-        <div className="orbit left-1/2 top-[62svh] h-[120vmin] w-[120vmin] -translate-x-1/2" aria-hidden />
-        <div className="orbit left-1/2 top-[70svh] h-[150vmin] w-[150vmin] -translate-x-1/2" style={{ opacity: 0.12 }} aria-hidden />
+      <motion.div className="room sticky top-0 h-[100svh] overflow-hidden" animate={{ backgroundColor: w.bg, color: w.fg }} transition={{ duration: 0.8, ease: EASE }}>
+        {/* the light behind the pizza, the darkening at the edges, the rings */}
+        <div className="room-centre glow" style={{ width: "calc(var(--pw) * 1.7)", height: "calc(var(--pw) * 1.7)" }} aria-hidden />
+        <div className="vignette" aria-hidden />
+        <div className="room-centre ring" style={{ width: "calc(var(--pw) * 1.18)", height: "calc(var(--pw) * 1.18)", opacity: 0.3 }} aria-hidden />
+        <div className="room-centre ring" style={{ width: "calc(var(--pw) * 1.52)", height: "calc(var(--pw) * 1.52)", opacity: 0.18 }} aria-hidden />
+        <div className="room-centre ring" style={{ width: "calc(var(--pw) * 1.96)", height: "calc(var(--pw) * 1.96)", opacity: 0.1 }} aria-hidden />
 
         {/* the name across the whole room */}
         <div className="absolute inset-x-0 top-[104px] z-10 flex flex-col items-center text-center landscape:top-[64px]">
@@ -59,11 +62,19 @@ export default function Pizzas() {
           </div>
         </div>
 
+        {/* the arcs that point at the pizza, redrawn for each room */}
+        <svg key={`arc-${i}`} className="arc z-10 hidden landscape:block" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
+          <path d="M 14 64 C 22 54, 32 48, 44 49" pathLength={1} style={{ opacity: 0.55 }} />
+          <circle cx="44" cy="49" r="0.5" style={{ opacity: 0.8 }} />
+          <path d="M 91 24 C 86 34, 82 40, 73 41" pathLength={1} style={{ opacity: 0.45 }} />
+          <circle cx="73" cy="41" r="0.5" style={{ opacity: 0.8 }} />
+        </svg>
+
         {/* the pizza */}
-        <div className="absolute left-1/2 top-[40svh] z-20 w-[min(100vw,600px)] -translate-x-1/2 landscape:top-[36svh] landscape:w-[min(58vw,900px)]">
+        <div className="room-pizza z-20">
           <AnimatePresence mode="popLayout" initial={false}>
-            <motion.div key={`pz-${i}`} initial={{ rotate: -35, scale: 0.72, y: 140, opacity: 0 }} animate={{ rotate: 0, scale: 1, y: 0, opacity: 1 }} exit={{ rotate: 28, scale: 0.74, y: 140, opacity: 0 }} transition={{ duration: 0.85, ease: EASE }} style={{ filter: "drop-shadow(0 50px 70px rgba(0,0,0,0.55))" }}>
-              <Image src={w.pizza} alt={pz.name} width={w.pizzaSize[0]} height={w.pizzaSize[1]} sizes="(orientation: landscape) 60vw, 96vw" priority={i === 0} className="h-auto w-full" />
+            <motion.div key={`pz-${i}`} initial={{ rotate: -35, scale: 0.72, y: 140, opacity: 0 }} animate={{ rotate: 0, scale: 1, y: 0, opacity: 1 }} exit={{ rotate: 28, scale: 0.74, y: 140, opacity: 0 }} transition={{ duration: 0.85, ease: EASE }} style={{ filter: "drop-shadow(0 70px 60px rgba(0,0,0,0.55)) drop-shadow(0 10px 12px rgba(0,0,0,0.25))" }}>
+              <Image src={w.pizza} alt={pz.name} width={w.pizzaSize[0]} height={w.pizzaSize[1]} sizes="(orientation: landscape) 61vw, 94vw" priority={i === 0} className="h-auto w-full" />
             </motion.div>
           </AnimatePresence>
         </div>
@@ -74,12 +85,21 @@ export default function Pizzas() {
         <div className="absolute bottom-[88px] left-5 z-30 max-w-[min(70vw,300px)] sm:left-10 landscape:bottom-[96px]">
           <AnimatePresence mode="wait">
             <motion.div key={`txt-${i}`} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.45, ease: EASE }}>
-              <p className="num text-[34px] leading-none"><span>{String(i + 1).padStart(2, "0")}</span><span className="ml-2 text-[13px] opacity-60">/ {String(N).padStart(2, "0")}</span></p>
+              <p className="num text-[44px] leading-none"><span>{String(i + 1).padStart(2, "0")}</span><span className="ml-2 text-[13px] opacity-60">/ {String(N).padStart(2, "0")}</span></p>
               <p className="display-soft mt-3 text-[24px] sm:text-[30px]">{pz.name}</p>
               <p className="mt-3 text-[13px] leading-5 opacity-85 sm:text-[14px]">{pz.description}</p>
             </motion.div>
           </AnimatePresence>
         </div>
+
+        {/* the eight pizzas as thumbnails: right, mid-height */}
+        <nav className="absolute right-10 top-[48svh] z-30 hidden items-center gap-2.5 landscape:flex" aria-label="Pizzas">
+          {WORLDS.map((x, k) => (
+            <button key={x.slug} className="thumb" aria-current={k === i ? "true" : undefined} aria-label={pizzaFor(x.slug).name} onClick={() => go(k)}>
+              <Image src={x.pizza} alt="" width={52} height={52} sizes="52px" />
+            </button>
+          ))}
+        </nav>
 
         {/* on top: lower right */}
         <div className="absolute bottom-[88px] right-5 z-30 hidden text-right sm:right-10 sm:block landscape:bottom-[96px]">
@@ -102,7 +122,7 @@ export default function Pizzas() {
         <div className="absolute bottom-6 right-5 z-30 flex items-center gap-3 sm:right-10">
           <button className={`pill ${saved ? "solid" : ""}`} onClick={() => toggleFavourite(w.slug)} aria-pressed={saved}>{saved ? "On your receipt" : "Add to receipt"}</button>
         </div>
-        <div className="absolute bottom-[26px] left-1/2 z-30 hidden -translate-x-1/2 items-center gap-2 sm:flex" aria-hidden>
+        <div className="absolute bottom-[26px] left-1/2 z-30 flex -translate-x-1/2 items-center gap-2 landscape:hidden" aria-hidden>
           {WORLDS.map((x, k) => <span key={x.slug} className="h-1 rounded-full transition-[width,opacity] duration-300" style={{ width: k === i ? 22 : 6, background: "currentColor", opacity: k === i ? 0.9 : 0.35 }} />)}
         </div>
       </motion.div>
