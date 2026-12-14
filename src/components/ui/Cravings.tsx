@@ -26,7 +26,7 @@ export default function Cravings() {
     if (bar.current) bar.current.style.width = `${Math.round(t * 100)}%`;
   });
   return (
-    <section ref={ref} id="experience" data-scene data-room="after" data-fg="#fbf3ea" className="relative h-[260svh] bg-night text-cream" aria-label="The experience">
+    <section ref={ref} id="experience" data-scene data-room="after" data-fg="#fbf3ea" className="relative h-[190svh] bg-night text-cream" aria-label="The experience">
       <div className="sticky top-0 grid h-[100svh] grid-cols-1 items-center overflow-hidden px-5 sm:px-10 landscape:grid-cols-[1fr_1.1fr]">
         <div className="absolute inset-0" style={{ background: "radial-gradient(45% 45% at 68% 55%, rgba(230,58,43,0.28), rgba(19,15,13,0) 70%)" }} aria-hidden />
         <div className="dust" aria-hidden />

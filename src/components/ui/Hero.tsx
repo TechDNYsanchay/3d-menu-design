@@ -21,7 +21,7 @@ export default function Hero({ started }: { started: boolean }) {
   });
   const onMove = (e: React.PointerEvent) => { const el = ref.current; if (!el) return; el.style.setProperty("--mx", (e.clientX / window.innerWidth - 0.5).toFixed(3)); el.style.setProperty("--my", (e.clientY / window.innerHeight - 0.5).toFixed(3)); };
   return (
-    <section ref={ref} id="top" data-scene data-room="opening" data-fg="#fbf3ea" className="relative h-[140svh] text-cream" onPointerMove={onMove}>
+    <section ref={ref} id="top" data-scene data-room="opening" data-fg="#fbf3ea" className="relative h-[120svh] text-cream" onPointerMove={onMove}>
       <div className="sticky top-0 h-[100svh] overflow-hidden bg-night">
         <div className="absolute inset-0" style={{ background: "radial-gradient(60% 55% at 50% 78%, rgba(230,58,43,0.42), rgba(70,22,12,0.35) 45%, rgba(19,15,13,0) 72%)" }} aria-hidden />
         <div className="dust" aria-hidden />

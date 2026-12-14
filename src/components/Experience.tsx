@@ -32,7 +32,7 @@ export default function Experience() {
   useEffect(() => {
     if (!ready) return;
     const s = useExperience.getState();
-    const l = new Lenis({ lerp: s.reducedMotion ? 1 : 0.09, wheelMultiplier: 0.9, touchMultiplier: 1.2 });
+    const l = new Lenis({ lerp: s.reducedMotion ? 1 : 0.075, wheelMultiplier: 0.85, touchMultiplier: 1.2 });
     lenis.current = l;
     let raf = 0;
     const scrollTo = (target: number | HTMLElement, duration = 1.2) => {
@@ -46,9 +46,22 @@ export default function Experience() {
       if (!hit) return;
       st.setScene({ room: (hit.dataset.room ?? "after") as Room, chapter: Number(hit.dataset.chapter ?? st.chapter), fg: hit.dataset.fg ?? "#fbf3ea" });
     };
+    // Inside the menu, once the scroll comes to rest it settles on the nearest room, so a short flick lands on the next pizza.
+    let idle = 0, snapping = false;
+    const snap = () => {
+      const st = useExperience.getState(); if (st.room !== "chapters" || snapping) return;
+      const el = document.getElementById("menu"); if (!el) return;
+      const vh = window.innerHeight, top = el.getBoundingClientRect().top + window.scrollY, run = el.offsetHeight - vh;
+      const k = Math.round(((window.scrollY - top) / run) * WORLDS.length - 0.5);
+      const target = top + ((Math.max(0, Math.min(WORLDS.length - 1, k)) + 0.5) / WORLDS.length) * run;
+      if (Math.abs(target - window.scrollY) < 2) return;
+      snapping = true; scrollTo(target, 0.75); window.setTimeout(() => { snapping = false; }, 800);
+    };
+    const settle = () => { window.clearTimeout(idle); if (!s.reducedMotion) idle = window.setTimeout(snap, 160); };
     const loop = (time: number) => { l?.raf(time); raf = requestAnimationFrame(loop); };
     raf = requestAnimationFrame(loop);
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("scroll", settle, { passive: true });
     onScroll();
     const goto = (e: Event) => {
       const i = (e as CustomEvent<number>).detail;
@@ -77,6 +90,7 @@ export default function Experience() {
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("scroll", settle); window.clearTimeout(idle);
       window.removeEventListener("sobo:goto", goto);
       window.removeEventListener("sobo:scrollpx", px);
       window.removeEventListener("sobo:scrollto", to);

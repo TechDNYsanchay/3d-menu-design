@@ -13,7 +13,7 @@ export default function Ticker() {
   const last = useRef(0);
   useProgress(ref, useCallback((p: number) => { const k = Math.min(N - 1, Math.floor(p * N + 0.0001)); if (k !== last.current) { last.current = k; setI(k); } }, []));
   return (
-    <section ref={ref} id="characters" data-scene data-room="after" data-fg="#fff3ec" className="relative h-[220svh] bg-tomato text-cream" aria-label="Eight characters">
+    <section ref={ref} id="characters" data-scene data-room="after" data-fg="#fff3ec" className="relative h-[150svh] bg-tomato text-cream" aria-label="Eight characters">
       <div className="sticky top-0 grid h-[100svh] grid-cols-1 items-center gap-8 overflow-hidden px-5 sm:px-10 landscape:grid-cols-[1fr_1fr]">
         <ul className="display pt-[84px] landscape:pt-0" style={{ fontSize: "clamp(30px, 4.6vw, 72px)" }}>
           {PIZZAS.map((p, k) => (

@@ -97,7 +97,9 @@ img { user-select: none; -webkit-user-drag: none; }
 /* Room geometry: where the pizza sits, the light behind it, the darkening at the edges, the rings and arcs around it */
 .room { --px: 50%; --pw: min(94vw, 560px); --pt: 31svh; }
 @media (orientation: landscape) { .room { --px: 55%; --pw: min(61vw, 940px); --pt: 42svh; } }
-.room-pizza { position: absolute; left: var(--px); top: var(--pt); width: var(--pw); transform: translateX(-50%); }
+.room-pizza { position: absolute; left: var(--px); top: var(--pt); width: var(--pw); transform: translateX(-50%); perspective: 1400px; }
+.tilt { transform: rotateX(calc(var(--my, 0) * -8deg)) rotateY(calc(var(--mx, 0) * 10deg)); transition: transform 900ms var(--ease-out-expo); transform-style: preserve-3d; }
+.wipe { position: absolute; inset: 0; pointer-events: none; will-change: clip-path; }
 .room-centre { position: absolute; left: var(--px); top: calc(var(--pt) + var(--pw) * 0.4); transform: translate(-50%, -50%); pointer-events: none; }
 .glow { border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.1) 48%, rgba(255, 255, 255, 0) 74%); }
 .vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(80% 80% at 50% 50%, rgba(0, 0, 0, 0) 48%, rgba(0, 0, 0, 0.42) 100%); }
@@ -130,4 +132,5 @@ img { user-select: none; -webkit-user-drag: none; }
 .scrim-room { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0) 42%); }
 @media (prefers-reduced-motion: reduce) {
   .grain, .glow, .ring.turn { animation: none; }
+  .tilt { transform: none; }
 }

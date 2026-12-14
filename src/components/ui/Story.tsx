@@ -21,7 +21,7 @@ export default function Story() {
   }, []));
   const s = BUILD[i];
   return (
-    <section ref={ref} id="story" data-scene data-room="after" data-fg="#16120f" className="relative bg-paper text-ink" style={{ height: `${N * 80}svh` }} aria-label="Our story">
+    <section ref={ref} id="story" data-scene data-room="after" data-fg="#16120f" className="relative bg-paper text-ink" style={{ height: `${N * 42}svh` }} aria-label="Our story">
       <div className="sticky top-0 grid h-[100svh] grid-cols-1 items-center gap-8 overflow-hidden px-5 sm:px-10 landscape:grid-cols-[1.1fr_1fr]">
         <div className="pt-[84px] landscape:pt-0">
           <p className="eyebrow text-ink-faint">Our story</p>

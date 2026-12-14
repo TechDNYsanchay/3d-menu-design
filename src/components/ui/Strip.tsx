@@ -17,7 +17,7 @@ export default function Strip() {
   });
   const go = (slug: string) => window.dispatchEvent(new CustomEvent("sobo:goto", { detail: WORLDS.findIndex((w) => w.slug === slug) }));
   return (
-    <section ref={ref} id="strip" data-scene data-room="after" data-fg="#16120f" className="relative h-[420svh] bg-paper text-ink" aria-label="The menu">
+    <section ref={ref} id="strip" data-scene data-room="after" data-fg="#16120f" className="relative h-[240svh] bg-paper text-ink" aria-label="The menu">
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         <div ref={ghost} className="display pointer-events-none absolute top-[14svh] left-[55vw] whitespace-nowrap text-ink/[0.06]" style={{ fontSize: "clamp(120px, 26vw, 420px)" }} aria-hidden>
           {WORLDS.map((w) => pizzaFor(w.slug).name).join("   ·   ")}
