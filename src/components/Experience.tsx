@@ -12,6 +12,7 @@ import Cravings from "./ui/Cravings";
 import Builder from "./ui/Builder";
 import Story from "./ui/Story";
 import Ticker from "./ui/Ticker";
+import Menu from "./ui/Menu";
 import Footer from "./ui/Footer";
 import DevTag from "./ui/DevTag";
 
@@ -104,6 +105,7 @@ export default function Experience() {
         <Builder />
         <Story />
         <Ticker />
+        <Menu />
         <Footer />
       </main>
       <DevTag />

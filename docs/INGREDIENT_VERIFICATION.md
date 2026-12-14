@@ -59,7 +59,7 @@ Legend: ✓ confirmed by Description · ✓K confirmed by Kitchen Note · ? need
 | House sourdough, mozzarella | ✓ | |
 | Jalapeño, fire-roasted peppers, pickled chilli | ✓ | |
 | House chilli oil (Olio Piccante) | ✓ ✓K | |
-| **Sauce base** | **?** | **Not stated anywhere.** Menu Engine assigns San Marzano to "red pizzas" without naming them. The prior concept art shows a red base. Nothing is shown until confirmed. (Q1) |
+| Sauce base | ✓ San Marzano | Confirmed 14 Dec 2026: the client generated the hero from the tomato-base prompt (7A), not the white-base one (7B). `menu.json` now carries `sauce-san-marzano` for this pizza. (Q1, closed) |
 | Kokum Hot Honey | ✗ (probably) | The honey's description (row 47) says "the signature drizzle for crusts, Quattro Formaggi and the Diavola", but the Diavola Piccante description names chilli oil, and the honey version is a separate item (Miele Piccante Teglia, "Diavola toppings plus the Kokum Hot Honey"). Not shown unless you say otherwise. (Q1) |
 | Pepperoni / salami / any meat | ✗ | Never. |
 
@@ -106,7 +106,7 @@ Built only from the eight descriptions above. Rosemary oil's membership for Il G
 
 ## Open questions (blocking for the pizzas named)
 
-1. **Diavola Piccante base.** San Marzano sauce, white base, or no sauce? And does the Diavola Piccante (not the Teglia) ever get Kokum Hot Honey? *(Blocks batch 4 — Diavola.)*
+1. ~~**Diavola Piccante base.**~~ Closed 14 Dec 2026: San Marzano, by the client's choice of hero prompt. Still open from Q1: does the Diavola Piccante (not the Teglia) ever get Kokum Hot Honey? Not shown.
 2. **Rosemary oil on Il Giardino and Funghi al Tartufo.** The oil's description says yes; those pizzas' own rows do not. *(Blocks the Atelier membership and the two pizzas' finishing layers.)*
 3. **Funghi al Tartufo white base.** Garlic-parmesan cream, or something else? *(Blocks batch 4 — Funghi.)*
 4. **Mushroom varieties.** Which mushrooms are "mixed mushrooms" (Funghi) and "mushroom" (Il Giardino)? Even "button, cremini and oyster" is enough to photograph correctly. *(Blocks batch 4.)*

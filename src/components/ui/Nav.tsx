@@ -21,6 +21,7 @@ export default function Nav() {
         <a className="textbtn" href="#story" onClick={to("story")}>Our story</a>
         <a className="textbtn" href="#experience" onClick={to("experience")}>The experience</a>
         <a className="textbtn" href="#build" onClick={to("build")}>Build your order</a>
+        <a className="textbtn" href="#more" onClick={to("more")}>More</a>
       </nav>
       <a className="pill pointer-events-auto" href="#menu" onClick={to("menu")}>
         Explore menu <span aria-hidden>→</span>{favourites.length ? <span className="num ml-1 inline-grid h-5 min-w-5 place-items-center rounded-full bg-tomato px-1 text-[11px] text-white">{favourites.length}</span> : null}

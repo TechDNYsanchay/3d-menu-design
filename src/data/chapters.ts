@@ -1,4 +1,6 @@
 import menu from "./menu.json";
+import sections from "./menu-sections.json";
+import sprites from "../../public/assets/ingredients/index.json";
 
 /**
  * Data for the "Pizza Mania" replica: one colour world per pizza, the pizza image floating over it,
@@ -30,21 +32,33 @@ export const COLLECTION = menu.collection;
 
 const A = "/assets";
 const P = "/assets/_prototype";
-const D = "/assets/_derived/ingredients";
 const MC = `${A}/pizzas/margherita-classica`;
-
-const basil = (x: number, y: number, w: number, rot: number, depth: number, dur: number, i = 1): Floater => ({ src: `${D}/basil/0${i}.png`, w, x, y, depth, rot, dur });
 
 const proto = (slug: string) => `${P}/pizzas/${slug}/hero-keyed-900.png`;
 
-/** Only props the workbook puts on that pizza drift around it. Basil is the one clean cut-out so far; the rest wait for the ingredient sheet. */
-const WITH_BASIL = new Set(["margherita-classica", "burrata-e-pesto"]);
+/** The ingredient cut-outs split from the supplied sheet (public/assets/ingredients, scripts/split-sheet.mjs). */
+export type Sprite = keyof typeof sprites;
+export const SPRITES = sprites as Record<Sprite, [number, number]>;
+const sprite = (k: Sprite, w: number, x: number, y: number, depth: number, rot: number, dur: number): Floater => ({ src: `${A}/ingredients/${k}.png`, w, x, y, depth, rot, dur });
 
-const propsFor = (slug: string): Floater[] => {
-  const f: Floater[] = [];
-  if (WITH_BASIL.has(slug)) f.push(basil(5, 26, 170, -24, 1.4, 7, 1), basil(84, 18, 130, 28, 2, 9, 3), basil(76, 70, 110, 62, 1.1, 8, 6), basil(18, 64, 96, 112, 1.7, 10, 4), basil(50, 12, 70, -40, 2.4, 11, 7));
-  return f;
+/** Seven places around the pizza, far to near. */
+const SLOTS: Array<[x: number, y: number, w: number, rot: number, depth: number, dur: number]> = [
+  [5, 26, 150, -20, 1.4, 7], [85, 15, 118, 25, 2, 9], [79, 68, 96, 50, 1.1, 8], [15, 66, 88, 110, 1.7, 10], [49, 9, 66, -30, 2.4, 11], [29, 44, 60, 15, 1.2, 9], [93, 44, 74, -60, 1.6, 8],
+];
+/** Only what the workbook puts on that pizza drifts around it; the sheet has no cheddar, burrata or honey, so those stay off. */
+const PROPS: Record<string, Sprite[]> = {
+  "margherita-classica": ["basil", "tomato-half", "basil", "tomato", "rosemary", "basil", "oil"],
+  "il-giardino": ["pepper", "onion", "mushroom", "corn", "olive", "tomato-half", "pepper"],
+  "quattro-formaggi": ["parmesan", "oil", "parmesan", "parmesan", "oil"],
+  "zucca-e-timo": ["pumpkin", "onion", "thyme", "parmesan", "pumpkin", "thyme"],
+  "diavola-piccante": ["chilli", "jalapeno", "tomato-half", "chilli", "oil", "jalapeno", "chilli"],
+  "funghi-al-tartufo": ["mushroom", "parmesan", "mushroom", "oil", "mushroom", "parmesan"],
+  "burrata-e-pesto": ["basil", "tomato-half", "tomato", "basil", "tomato-half", "basil"],
+  "patate-e-rosmarino": ["potato", "rosemary", "parmesan", "potato", "oil", "rosemary"],
 };
+const propsFor = (slug: string): Floater[] => (PROPS[slug] ?? []).map((k, i) => { const [x, y, w, rot, depth, dur] = SLOTS[i]; return sprite(k, w, x, y, depth, rot, dur); });
+/** The mix that drifts through the end of the page. */
+export const END_PROPS: Floater[] = (["basil", "tomato", "chilli", "mushroom", "rosemary", "olive", "parmesan"] as Sprite[]).map((k, i) => { const [x, y, w, rot, depth, dur] = SLOTS[i]; return sprite(k, w, x, y, depth, rot, dur); });
 
 const base = {
   "margherita-classica": { word: "Margherita", bg: "#e63a2b", fg: "#fff3ec", name: "#ffd6cb", accent: "#ffd6cb", label: "Tomato red", setName: "Noon in Naples" },
@@ -66,6 +80,7 @@ const HEROES: Record<string, { src: string; size: [number, number] }> = {
   "zucca-e-timo": { src: `${A}/pizzas/zucca-e-timo/hero.png`, size: [1195, 958] },
   "burrata-e-pesto": { src: `${A}/pizzas/burrata-e-pesto/hero.png`, size: [1190, 954] },
   "patate-e-rosmarino": { src: `${A}/pizzas/patate-e-rosmarino/hero.png`, size: [1194, 959] },
+  "diavola-piccante": { src: `${A}/pizzas/diavola-piccante/hero.png`, size: [1189, 970] },
 };
 
 export const WORLDS: World[] = PIZZAS.map((p) => {
@@ -103,9 +118,12 @@ export const SHARED = {
     size: [1774, 887] as [number, number],
     green: "#2b3e00",
   },
-  placeholders: ["Diavola Piccante is a keyed concept crop upscaled from 443px until its hero photography lands", "floating ingredient cut-outs are basil only until the ingredient sheet is supplied", "the slice pull is a wedge cut from the top-down photograph with drawn cheese strings, until the slice-lift film", "the build stages are round crops of the board photographs", "logo pieces are cut from the supplied raster, SVG pending"],
+  placeholders: ["the slice pull is a wedge cut from the top-down photograph with drawn cheese strings, until the slice-lift film", "the build stages are round crops of the board photographs", "logo pieces are cut from the supplied raster, SVG pending"],
 };
 
 export const worldFor = (i: number) => WORLDS[Math.max(0, Math.min(WORLDS.length - 1, i))];
 export const pizzaFor = (slug: string) => PIZZAS.find((p) => p.slug === slug)!;
 export const onTop = (slug: string) => pizzaFor(slug).layers.filter((l) => l !== "base-sourdough").map((l) => INGREDIENTS[l]?.name ?? l);
+
+/** Sections 02 to 11 of the workbook's Menu sheet, customer-facing columns only. */
+export const MENU_SECTIONS = sections.sections as Array<{ no: string; title: string; note: string | null; items: Array<{ name: string; description: string | null; spice: string | null }> }>;

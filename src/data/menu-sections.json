@@ -1,0 +1,360 @@
+{
+ "$comment": "Customer-facing data only. Source: 'SOBO Patty - Menu Engineering.xlsx', sheet 'Menu', sections 02-11 (Dec 2026). Internal columns (Item Placeholder, Kitchen Note, Remarks) are deliberately excluded. Two stub rows without descriptions ('Rissottos', 'Soft Beverages') are left out pending the client's word.",
+ "sections": [
+  {
+   "no": "02",
+   "title": "PIZZA IN TEGLIA · SQUARE PIZZAS",
+   "note": "Pan-baked from the house sourdough · cheese-crisp edges · one size, cut in four to share",
+   "items": [
+    {
+     "name": "Tartufo Funghi Teglia",
+     "description": "Mixed mushrooms, mozzarella, cheddar and parmesan on a white base, finished with truffle oil. Pan-baked with caramelised, cheese-crisp edges.",
+     "spice": "Low"
+    },
+    {
+     "name": "Miele Piccante Teglia",
+     "description": "Jalapeño, fire-roasted peppers, mozzarella and cheddar, finished with Kokum Hot Honey after the bake. Sweet, sour and spicy.",
+     "spice": "Medium"
+    },
+    {
+     "name": "Burrata Pesto Teglia",
+     "description": "Basil pesto, cherry tomatoes, mozzarella and cheddar, with fresh burrata torn over after the bake.",
+     "spice": "Low"
+    },
+    {
+     "name": "Tre Formaggi Pepe Teglia",
+     "description": "Mozzarella, cheddar and parmesan edge to edge with San Marzano stripes, cracked black pepper and a rosemary oil finish.",
+     "spice": "Low"
+    }
+   ]
+  },
+  {
+   "no": "03",
+   "title": "CALZONI",
+   "note": "One size, folded from the Regular 9\" dough ball · served with house marinara",
+   "items": [
+    {
+     "name": "Calzone Tartufo Funghi",
+     "description": "Mixed mushrooms, mozzarella and parmesan folded in sourdough and finished with truffle oil. Served with house marinara.",
+     "spice": "Low"
+    },
+    {
+     "name": "Calzone Tre Formaggi",
+     "description": "Mozzarella, cheddar and parmesan with San Marzano sauce and basil folded in sourdough. The gentle, comforting pick.",
+     "spice": "Low"
+    },
+    {
+     "name": "Calzone Diavola",
+     "description": "Jalapeño, fire-roasted peppers, pickled chilli, chilli oil and mozzarella folded in sourdough. For heat seekers.",
+     "spice": "High"
+    }
+   ]
+  },
+  {
+   "no": "04",
+   "title": "PASTA & AL FORNO",
+   "note": null,
+   "items": [
+    {
+     "name": "Spaghetti Aglio e Olio",
+     "description": "Spaghetti tossed with garlic, chilli flakes, olive oil and parsley. Simple, fragrant and unmistakably Roman.",
+     "spice": "Medium"
+    },
+    {
+     "name": "Penne all'Arrabbiata",
+     "description": "Penne in a spicy San Marzano sauce with chilli and fresh basil.",
+     "spice": "Medium"
+    },
+    {
+     "name": "Penne Alfredo ai Funghi",
+     "description": "Penne in a silky parmesan cream sauce with mushroom and cracked black pepper. Comfort in a bowl.",
+     "spice": "Low"
+    },
+    {
+     "name": "Penne al Pesto",
+     "description": "Penne with basil pesto, cherry tomatoes and shaved parmesan.",
+     "spice": "Low"
+    },
+    {
+     "name": "Mafaldine Truffle Sauce",
+     "description": null,
+     "spice": null
+    },
+    {
+     "name": "Penne al Forno Pomodoro",
+     "description": "Penne in San Marzano sauce, blanketed with mozzarella and baked bubbling in the pizza oven.",
+     "spice": "Low"
+    }
+   ]
+  },
+  {
+   "no": "05",
+   "title": "ANTIPASTI & SIDES",
+   "note": null,
+   "items": [
+    {
+     "name": "Pane all'Aglio",
+     "description": "Our sourdough garlic bread, baked with garlic butter and herbs.",
+     "spice": "Low"
+    },
+    {
+     "name": "Pane all'Aglio e Mozzarella",
+     "description": "Sourdough garlic bread filled with molten mozzarella.",
+     "spice": "Low"
+    },
+    {
+     "name": "Sourdough Doppio Balls",
+     "description": "Pull-apart sourdough dough balls brushed with garlic butter, served with pesto and marinara for dipping.",
+     "spice": "Low"
+    },
+    {
+     "name": "Bruschetta Pomodoro",
+     "description": "Toasted house sourdough topped with ripe tomato, basil and garlic, finished with a pesto drizzle.",
+     "spice": "Low"
+    },
+    {
+     "name": "Jalapeño Cream Poppers",
+     "description": "Six crumbed jalapeños filled with cream cheese, served with Thecha Ranch.",
+     "spice": "Medium"
+    },
+    {
+     "name": "Paneer Croccante",
+     "description": "Golden crumbed paneer bites served with Basil Pesto Crema.",
+     "spice": "Medium"
+    },
+    {
+     "name": "Mozzarella Fritti",
+     "description": "Crumbed mozzarella sticks fried golden, served with house marinara.",
+     "spice": "Low"
+    },
+    {
+     "name": "Sea Salt Fries",
+     "description": "Crisp-cut fries finished with sea salt.",
+     "spice": "Low"
+    },
+    {
+     "name": "Piri Piri Fries",
+     "description": "Fries tossed in fiery piri piri spice. The go-to match-night snack.",
+     "spice": "Medium"
+    },
+    {
+     "name": "Tartufo Parmesan Fries",
+     "description": "Fries finished with truffle oil, parmesan and parsley.",
+     "spice": "Low"
+    },
+    {
+     "name": "Jalapeño Fonduta Fries",
+     "description": "Fries under warm cheese fonduta and chopped jalapeño.",
+     "spice": "Medium"
+    }
+   ]
+  },
+  {
+   "no": "06",
+   "title": "GOURMET SLIDERS & INSALATE",
+   "note": null,
+   "items": [
+    {
+     "name": "Crispy Paneer Slider Duo",
+     "description": "Two sourdough buns baked in-house, filled with crumbed paneer, makhani mayo and crunchy slaw.",
+     "spice": "Medium"
+    },
+    {
+     "name": "Smoked Cheddar Slider Duo",
+     "description": "Two sourdough buns with a smoked veg patty, melted cheddar, pickled onion and garlic aioli.",
+     "spice": "Low"
+    },
+    {
+     "name": "Insalata di Burrata",
+     "description": "Burrata with cherry and heirloom tomatoes, fresh basil and a pesto drizzle.",
+     "spice": "Low"
+    },
+    {
+     "name": "Insalata Caesar",
+     "description": "Crisp romaine, eggless Caesar dressing, shaved parmesan and sourdough croutons. The lighter pick for the table.",
+     "spice": "Low"
+    },
+    {
+     "name": "PT&G (Peanut, Tomato & Granola)",
+     "description": "Fresh tomatoes in a creamy, lightly sweet peanut milk sauce, topped with crunchy savoury granola, burnt garlic, truffle drizzle and parmesan shavings. Tangy, creamy, crunchy and smoky in one bowl.",
+     "spice": "Low"
+    }
+   ]
+  },
+  {
+   "no": "07",
+   "title": "SIGNATURE SAUCES",
+   "note": "House-made · served in a small pot for crusts, sides and fries",
+   "items": [
+    {
+     "name": "Kokum Hot Honey",
+     "description": "Chilli-infused honey sharpened with kokum. Sweet, sour and spicy; the signature drizzle for crusts, Quattro Formaggi and the Diavola.",
+     "spice": "Medium"
+    },
+    {
+     "name": "Garlic Parmesan Cream",
+     "description": "A silky garlic and parmesan cream made for dunking crusts, garlic bread and calzoni.",
+     "spice": "Low"
+    },
+    {
+     "name": "Marinara Rossa",
+     "description": "House San Marzano marinara with basil and garlic. The classic crust dip.",
+     "spice": "Low"
+    },
+    {
+     "name": "Basil Pesto Crema",
+     "description": "Basil pesto folded into cool hung curd. Fresh, creamy and the natural partner for Paneer Croccante.",
+     "spice": "Low"
+    },
+    {
+     "name": "Thecha Ranch",
+     "description": "Eggless hung-curd ranch folded with green chilli, garlic and peanut thecha. Our local-heat dip for fries, poppers and mozzarella.",
+     "spice": "Medium"
+    },
+    {
+     "name": "Achaari Aioli",
+     "description": "Eggless garlic aioli with mango pickle masala. A quick-batch dip for fries, sliders and paneer.",
+     "spice": "Medium"
+    }
+   ]
+  },
+  {
+   "no": "08",
+   "title": "OLII DELLA CASA · FINISHING OILS",
+   "note": "House-infused · served in a small pot for dipping and finishing",
+   "items": [
+    {
+     "name": "Olio al Tartufo",
+     "description": "Truffle-scented olive oil, finished at the pass. A luxurious drizzle for white-base pizzas, calzoni and fries.",
+     "spice": "Low"
+    },
+    {
+     "name": "Olio Piccante",
+     "description": "House chilli oil: dried red chillies and flakes warmed slowly in olive oil. A heat drizzle for any pizza and the finish for the Diavola Piccante.",
+     "spice": "High"
+    },
+    {
+     "name": "Olio all'Aglio",
+     "description": "Garlic warmed slowly in olive oil until mellow and sweet. A dip for the crust and a drizzle for garlic bread and pasta.",
+     "spice": "Low"
+    },
+    {
+     "name": "Olio al Rosmarino",
+     "description": "Rosemary warmed in olive oil, piney and fragrant. A finish for the Margherita, Il Giardino and Funghi al Tartufo, or a dip for the crust.",
+     "spice": "Low"
+    },
+    {
+     "name": "Olio al Timo",
+     "description": "Thyme warmed in olive oil, earthy and lightly lemony. A finish for white-base and mushroom pizzas and the Calzone Tartufo Funghi.",
+     "spice": "Low"
+    },
+    {
+     "name": "Burnt Garlic Peanut Crisp",
+     "description": "Chilli-crisp style oil with burnt garlic, peanut and savoury granola. Spoon over garlic bread, calzoni and pasta.",
+     "spice": "Medium"
+    }
+   ]
+  },
+  {
+   "no": "09",
+   "title": "DESSERTS",
+   "note": "Outsourced; cookie skillet and Nutella calzone finished in-house",
+   "items": [
+    {
+     "name": "Tiramisu",
+     "description": "Coffee-soaked sponge, mascarpone cream and cocoa. Eggless, from a pastry partner.",
+     "spice": null
+    },
+    {
+     "name": "Sorbet (2 Flavours)",
+     "description": "Two scoops, Alphonso Mango and Lemon-Basil proposed. A light finish after pizza.",
+     "spice": null
+    },
+    {
+     "name": "Cookie Skillet",
+     "description": "Chocolate chip cookie dough baked in cast iron in the pizza oven, served warm with sea salt. Made for sharing.",
+     "spice": null
+    },
+    {
+     "name": "Tres Leches",
+     "description": null,
+     "spice": null
+    },
+    {
+     "name": "Nutella Calzone",
+     "description": "Nutella folded in sourdough, baked in the pizza oven and dusted with icing sugar. Made for sharing.",
+     "spice": null
+    }
+   ]
+  },
+  {
+   "no": "10",
+   "title": "ICED TEAS & SODAS",
+   "note": null,
+   "items": [
+    {
+     "name": "Lemon Iced Tea",
+     "description": "Black tea brewed in-house with fresh lemon.",
+     "spice": null
+    },
+    {
+     "name": "Peach Iced Tea",
+     "description": "Black tea with ripe peach. The easy crowd-pleaser.",
+     "spice": null
+    },
+    {
+     "name": "Watermelon Mint Iced Tea",
+     "description": "Black tea with fresh watermelon and mint.",
+     "spice": null
+    },
+    {
+     "name": "Ginger Lime Soda",
+     "description": "Fresh ginger, lime and soda.",
+     "spice": null
+    },
+    {
+     "name": "Kokum Fizz",
+     "description": "Kokum, a pinch of black salt and soda. A Konkan flavour Belgaum knows.",
+     "spice": null
+    },
+    {
+     "name": "Passion Fruit Soda",
+     "description": "Passion fruit, lime and soda.",
+     "spice": null
+    }
+   ]
+  },
+  {
+   "no": "11",
+   "title": "LEMONADES, COLD COFFEE & SHAKES",
+   "note": null,
+   "items": [
+    {
+     "name": "Classic Lemonade",
+     "description": "Fresh lime, sugar syrup and chilled water.",
+     "spice": null
+    },
+    {
+     "name": "Mint Lemonade",
+     "description": "Fresh lime and muddled mint.",
+     "spice": null
+    },
+    {
+     "name": "Cold Coffee",
+     "description": "Blended coffee with milk and ice.",
+     "spice": null
+    },
+    {
+     "name": "Nutella Shake",
+     "description": "Thick shake with Nutella and vanilla ice cream.",
+     "spice": null
+    },
+    {
+     "name": "Oreo Shake",
+     "description": "Thick shake with crushed Oreo and vanilla ice cream.",
+     "spice": null
+    }
+   ]
+  }
+ ]
+}
