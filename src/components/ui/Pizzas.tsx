@@ -16,7 +16,7 @@ export default function Pizzas() {
   const ref = useRef<HTMLElement>(null);
   const [i, setI] = useState(0);
   const last = useRef(0);
-  const spin = useRef<HTMLDivElement>(null); // the pizza turns with the scroll, 40° a room
+  const spin = useRef<HTMLDivElement>(null); // the pizza makes one full turn a room, so it is upright at every room's centre
   const [portrait, setPortrait] = useState(false);
   useEffect(() => { const m = window.matchMedia("(orientation: portrait)"); const on = () => setPortrait(m.matches); on(); m.addEventListener("change", on); return () => m.removeEventListener("change", on); }, []);
   const at = portrait ? "50% 55%" : "55% 68%"; // where the colour floods out from: the pizza's centre
@@ -25,7 +25,7 @@ export default function Pizzas() {
   useProgress(ref, useCallback((p: number) => {
     const k = Math.min(N - 1, Math.floor(p * N + 0.0001));
     if (k !== last.current) { last.current = k; setI(k); }
-    if (spin.current) spin.current.style.transform = `rotate(${(p * N * 40).toFixed(2)}deg)`;
+    if (spin.current) spin.current.style.transform = `rotate(${((p * N - 0.5) * 360).toFixed(2)}deg)`;
   }, []));
   const go = (k: number) => {
     const el = ref.current; if (!el) return;
@@ -44,9 +44,11 @@ export default function Pizzas() {
   return (
     <section ref={ref} id="menu" data-scene data-room="chapters" data-chapter={i} data-fg={w.fg} className="relative" style={{ height: `${N * 55}svh`, ["--bg" as string]: w.bg }} onPointerMove={onMove} aria-label="The eight pizzas">
       <motion.div className="room sticky top-0 h-[100svh] overflow-hidden" animate={{ backgroundColor: w.bg, color: w.fg }} transition={{ duration: 1, ease: EASE }}>
-        {/* the new colour floods out from the pizza; the base colour follows underneath, then the flood layer leaves */}
+        {/* the new colour floods out from the pizza: a bright shockwave in the accent leads, the room colour fills behind it, and a flash of light follows */}
         <AnimatePresence initial={false}>
-          <motion.div key={`wipe-${i}`} className="wipe" style={{ background: w.bg }} initial={{ clipPath: `circle(0% at ${at})` }} animate={{ clipPath: `circle(150% at ${at})` }} exit={{ opacity: 0 }} transition={{ clipPath: { duration: 1.1, ease: EASE }, opacity: { duration: 0.4 } }} aria-hidden />
+          <motion.div key={`lead-${i}`} className="wipe" style={{ background: w.accent }} initial={{ clipPath: `circle(0% at ${at})` }} animate={{ clipPath: `circle(150% at ${at})` }} exit={{ opacity: 0 }} transition={{ clipPath: { duration: 0.75, ease: EASE }, opacity: { duration: 0.3 } }} aria-hidden />
+          <motion.div key={`wipe-${i}`} className="wipe" style={{ background: w.bg }} initial={{ clipPath: `circle(0% at ${at})` }} animate={{ clipPath: `circle(150% at ${at})` }} exit={{ opacity: 0 }} transition={{ clipPath: { duration: 0.95, ease: EASE, delay: 0.1 }, opacity: { duration: 0.3 } }} aria-hidden />
+          <motion.div key={`flash-${i}`} className="wipe" style={{ background: `radial-gradient(closest-side at ${at}, rgba(255,255,255,0.55), rgba(255,255,255,0) 70%)` }} initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: [0, 1, 0], scale: [0.6, 1.4, 1.8] }} exit={{ opacity: 0 }} transition={{ duration: 0.9, ease: "easeOut", times: [0, 0.25, 1] }} aria-hidden />
         </AnimatePresence>
         {/* the light behind the pizza, the darkening at the edges, the rings */}
         <div className="room-centre glow" style={{ width: "calc(var(--pw) * 1.7)", height: "calc(var(--pw) * 1.7)", background: dark ? "radial-gradient(closest-side, rgba(255, 128, 56, 0.26), rgba(255, 90, 40, 0.09) 46%, rgba(255, 90, 40, 0) 74%)" : undefined }} aria-hidden />

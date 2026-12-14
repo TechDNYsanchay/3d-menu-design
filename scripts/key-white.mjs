@@ -31,8 +31,10 @@ for (let i = 0; i < N; i++) {
   }
   rgba[i * 4] = r; rgba[i * 4 + 1] = g; rgba[i * 4 + 2] = b; rgba[i * 4 + 3] = a;
 }
-// light feather of alpha only: one 3x3 pass
-const al = Buffer.alloc(N); for (let i = 0; i < N; i++) al[i] = rgba[i * 4 + 3];
+// erode the alpha one pixel (min over 3x3) so no light fringe survives, then feather it: one 3x3 mean
+const a0 = Buffer.alloc(N); for (let i = 0; i < N; i++) a0[i] = rgba[i * 4 + 3];
+const al = Buffer.alloc(N);
+for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { let m = 255; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const nx = x + dx, ny = y + dy; const v = nx < 0 || ny < 0 || nx >= W || ny >= H ? 0 : a0[ny * W + nx]; if (v < m) m = v; } al[y * W + x] = m; }
 for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { let s = 0, n = 0; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue; s += al[ny * W + nx]; n++; } rgba[(y * W + x) * 4 + 3] = Math.round(s / n); }
 const keyed = await sharp(rgba, { raw: { width: W, height: H, channels: 4 } }).png().toBuffer();
 const trimmed = await sharp(keyed).trim({ threshold: 6 }).png().toBuffer();

@@ -75,13 +75,13 @@ const base = {
 /** Final keyed heroes, as they are photographed. Everything else falls back to the labelled concept crop. */
 const HEROES: Record<string, { src: string; size: [number, number] }> = {
   "margherita-classica": { src: `${MC}/hero-45.png`, size: [1536, 1024] },
-  "il-giardino": { src: `${A}/pizzas/il-giardino/hero.png`, size: [1198, 952] },
-  "quattro-formaggi": { src: `${A}/pizzas/quattro-formaggi/hero.png`, size: [1195, 955] },
-  "funghi-al-tartufo": { src: `${A}/pizzas/funghi-al-tartufo/hero.png`, size: [1189, 960] },
-  "zucca-e-timo": { src: `${A}/pizzas/zucca-e-timo/hero.png`, size: [1195, 958] },
-  "burrata-e-pesto": { src: `${A}/pizzas/burrata-e-pesto/hero.png`, size: [1190, 954] },
-  "patate-e-rosmarino": { src: `${A}/pizzas/patate-e-rosmarino/hero.png`, size: [1194, 959] },
-  "diavola-piccante": { src: `${A}/pizzas/diavola-piccante/hero.png`, size: [1189, 970] },
+  "il-giardino": { src: `${A}/pizzas/il-giardino/hero.png`, size: [1195, 950] },
+  "quattro-formaggi": { src: `${A}/pizzas/quattro-formaggi/hero.png`, size: [1193, 953] },
+  "funghi-al-tartufo": { src: `${A}/pizzas/funghi-al-tartufo/hero.png`, size: [1187, 957] },
+  "zucca-e-timo": { src: `${A}/pizzas/zucca-e-timo/hero.png`, size: [1193, 955] },
+  "burrata-e-pesto": { src: `${A}/pizzas/burrata-e-pesto/hero.png`, size: [1188, 952] },
+  "patate-e-rosmarino": { src: `${A}/pizzas/patate-e-rosmarino/hero.png`, size: [1192, 955] },
+  "diavola-piccante": { src: `${A}/pizzas/diavola-piccante/hero.png`, size: [1186, 960] },
 };
 
 export const WORLDS: World[] = PIZZAS.map((p) => {
