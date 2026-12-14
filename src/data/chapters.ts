@@ -112,6 +112,7 @@ export const SHARED = {
   macro: `${MC}/macro.webp`,
   logo: {
     full: `${A}/brand/logo-full.png`,
+    whole: `${A}/brand/logo-whole.png`, // SOBO uncut, built by scripts/logo-whole.mjs for the first beat of the intro
     top: `${A}/brand/logo-top.png`,
     bottom: `${A}/brand/logo-bottom.png`,
     blade: `${A}/brand/logo-blade.png`,
