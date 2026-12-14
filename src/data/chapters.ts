@@ -61,15 +61,21 @@ const base = {
   "patate-e-rosmarino": { word: "Patate", bg: "#c3562e", fg: "#fff1e6", name: "#ffe0c6", accent: "#ffe0c6", label: "Terracotta", setName: "Roman evening" },
 } as const;
 
+/** Final keyed heroes, as they are photographed. Everything else falls back to the labelled concept crop. */
+const HEROES: Record<string, { src: string; size: [number, number] }> = {
+  "margherita-classica": { src: `${MC}/hero-45.png`, size: [1536, 1024] },
+  "il-giardino": { src: `${A}/pizzas/il-giardino/hero.png`, size: [1200, 1002] },
+};
+
 export const WORLDS: World[] = PIZZAS.map((p) => {
   const b = base[p.slug as keyof typeof base];
-  const final = p.slug === "margherita-classica";
+  const h = HEROES[p.slug];
   return {
     slug: p.slug,
     ...b,
-    pizza: final ? `${MC}/hero-45.png` : proto(p.slug),
-    pizzaSize: final ? [1536, 1024] : [900, 900],
-    prototype: !final,
+    pizza: h ? h.src : proto(p.slug),
+    pizzaSize: h ? h.size : [900, 900],
+    prototype: !h,
     floaters: propsFor(p.slug),
   };
 });
@@ -96,7 +102,7 @@ export const SHARED = {
     size: [1774, 887] as [number, number],
     green: "#2b3e00",
   },
-  placeholders: ["seven pizzas are keyed concept crops upscaled from 443px until their hero photography lands", "the slice pull is a wedge cut from the top-down photograph with drawn cheese strings, until the slice-lift film", "the build stages are round crops of the board photographs", "logo pieces are cut from the supplied raster, SVG pending"],
+  placeholders: ["six pizzas are keyed concept crops upscaled from 443px until their hero photography lands", "the slice pull is a wedge cut from the top-down photograph with drawn cheese strings, until the slice-lift film", "the build stages are round crops of the board photographs", "logo pieces are cut from the supplied raster, SVG pending"],
 };
 
 export const worldFor = (i: number) => WORLDS[Math.max(0, Math.min(WORLDS.length - 1, i))];
